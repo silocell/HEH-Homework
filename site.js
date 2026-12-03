@@ -423,3 +423,81 @@
   var s = document.createElement("script"); s.src = "https://civilinitiatives.org/support.js?b=20261115b"; s.defer = true;
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* 🏦 Launchpad Bank reminders: on every sign-in and the first visit each day, if a bank bill is due
+   within 5 days (or is overdue), a banner says so and links to the Bank in the Shop. The Shop shows
+   its own banner, so not there. */
+(function () {
+  "use strict";
+  var API = "https://hehs-live.duckdns.org";
+  var KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYW5vbiIsImlzcyI6InN1cGFiYXNlIiwiaWF0IjoxNzkyODMyMjkwLCJleHAiOjIxMDgxOTIyOTB9.7gFhQa5RBwVtiOPLO7Qf2-aVEbkd5xgpLiN1J06Gybo";
+  if (/^shop\./.test(location.hostname) || !window.fetch || !window.atob) return;
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  /* the signed-in session, from the shared sign-in cookie (or this site's own storage) */
+  function session() {
+    var raw = null, c = {}, all = document.cookie ? document.cookie.split("; ") : [], i, k;
+    for (i = 0; i < all.length; i++) { var e = all[i].indexOf("="); if (e > 0) c[all[i].slice(0, e)] = all[i].slice(e + 1); }
+    for (k in c) {
+      var m = k.match(/^(sb-.*-auth-token)(\.0)?$/); if (!m) continue;
+      var enc = c[m[1]] !== undefined ? c[m[1]] : "";
+      if (!enc) for (i = 0; c[m[1] + "." + i] !== undefined; i++) enc += c[m[1] + "." + i];
+      try { raw = decodeURIComponent(enc); } catch (e2) {}
+      if (raw) break;
+    }
+    if (!raw) try { for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (/^sb-.*-auth-token$/.test(k)) { raw = localStorage.getItem(k); break; } } } catch (e3) {}
+    if (!raw) return null;
+    try {
+      if (raw.indexOf("base64-") === 0) raw = atob(raw.slice(7).replace(/-/g, "+").replace(/_/g, "/"));
+      var s = JSON.parse(raw); s = s.currentSession || s;
+      var claims = JSON.parse(atob(s.access_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+      if (!claims.exp || claims.exp * 1000 < Date.now() + 30000) return null;   // expired: the page will refresh it; try next visit
+      return { token: s.access_token, sid: claims.session_id || claims.sub, user: claims.sub };
+    } catch (e4) { return null; }
+  }
+  /* remembered in a cookie shared by every *.civilinitiatives.org site, so it's once a day across the Launchpad */
+  function seen(k, v) {
+    if (v === undefined) { var m = document.cookie.match(new RegExp("(?:^|; )" + k + "=([^;]*)")); return m ? decodeURIComponent(m[1]) : ls(k); }
+    var dom = /(^|\.)civilinitiatives\.org$/.test(location.hostname) ? "; domain=.civilinitiatives.org" : "";
+    document.cookie = k + "=" + encodeURIComponent(v) + "; path=/; max-age=172800; samesite=lax; secure" + dom;
+    ls(k, v);
+  }
+  function today() { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+  function days(t) { return Math.ceil((new Date(t) - Date.now()) / 86400000); }
+  function show(rs) {
+    var red = rs.some(function (r) { return r.status === "grace"; }), r0 = rs[0];
+    var tot = rs.reduce(function (a, r) { return a + Number(r.amount); }, 0);
+    var when = r0.status === "grace" ? "is OVERDUE - pay it " + (days(r0.graceUntil) <= 1 ? "today" : "within " + days(r0.graceUntil) + " days") + " or the bank will collect it, and you can't spend until it's paid"
+      : (days(r0.due) <= 0 ? "is due today" : days(r0.due) === 1 ? "is due tomorrow" : "is due in " + days(r0.due) + " days");
+    var msg = (rs.length === 1 ? "Your " + r0.kind + " bill of " + Number(r0.amount).toLocaleString() + "p " : "You have " + rs.length + " bank bills (" + tot.toLocaleString() + "p). The first ") + when + ".";
+    var st = document.createElement("style");
+    st.textContent = "#hehBankBar{position:fixed;left:12px;right:12px;top:12px;z-index:2147482990;display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:680px;margin:0 auto;" +
+      "padding:12px 14px;border-radius:18px;font:600 14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 10px 34px rgba(0,0,0,.28);" +
+      "backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);background:rgba(255,236,200,.92);color:#3b2600;border:1px solid rgba(255,160,0,.6)}" +
+      "#hehBankBar.red{background:rgba(255,226,226,.94);color:#5a0000;border-color:rgba(230,60,60,.7)}" +
+      "#hehBankBar span{flex:1;min-width:200px}#hehBankBar a{background:#4f46e5;color:#fff;border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:700;white-space:nowrap}" +
+      "#hehBankBar button{border:0;background:transparent;color:inherit;opacity:.7;font-size:1.2rem;cursor:pointer;padding:2px 6px}";
+    document.head.appendChild(st);
+    var bar = document.createElement("div"); bar.id = "hehBankBar"; bar.className = red ? "red" : ""; bar.setAttribute("role", "alert");
+    var t = document.createElement("span"); t.textContent = (red ? "⛔ " : "🏦 ") + msg; bar.appendChild(t);
+    var a = document.createElement("a"); a.href = "https://shop.civilinitiatives.org/#bank"; a.textContent = "Pay now"; bar.appendChild(a);
+    var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Hide"); x.textContent = "✕";
+    x.onclick = function () { bar.remove(); }; bar.appendChild(x);
+    document.body.appendChild(bar);
+  }
+  function check() {
+    var s = session(); if (!s) return;
+    /* once per sign-in and once per day (each check is remembered for this person) */
+    var mark = s.sid + "|" + today(), ck = "hl_bank_" + String(s.user).replace(/[^a-z0-9]/gi, "").slice(0, 12);
+    if (seen(ck) === mark) return;
+    fetch(API + "/functions/v1/profile", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + s.token, "content-type": "application/json" },
+      body: JSON.stringify({ action: "bankNotice" }) })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;                       // bank not switched on yet, or the server's asleep: try again next visit
+        seen(ck, mark);
+        if (d.reminders && d.reminders.length) show(d.reminders);
+      }, function () {});
+  }
+  function go() { setTimeout(check, 1500); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
