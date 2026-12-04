@@ -256,7 +256,7 @@
   var HOLS = [["2026-12-18", "2027-01-03"], ["2027-02-15", "2027-02-19"], ["2027-03-26", "2027-04-11"], ["2027-05-03", "2027-05-03"],
               ["2027-05-31", "2027-06-04"], ["2027-07-17", "2027-08-31"]];
   function ukNow() {
-    var p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hour12: false })
+    var p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hour12: false })
       .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
     return { day: Date.UTC(+p.year, +p.month - 1, +p.day), h: parseInt(p.hour, 10) % 24 };
   }
@@ -280,7 +280,7 @@
     for (var i = 0; i < sc.length; i++) if (/hehs-live\.duckdns\.org|supabase\.createClient/.test(sc[i].textContent)) return true;
     return false;
   }
-  var SLEEP_MSG = "Sleep mode: the Launchpad sleeps at night (11 pm - 6 am on school nights, 1 - 6 am at weekends and in the holidays, UK time) while the server restarts and does its night work. See you at 6 am!";
+  var SLEEP_MSG = "Sleep mode: the Launchpad sleeps at night (11 pm - 6 am on school nights, 1 - 6 am at weekends and in the holidays, UTC - UK clocks are 1 hour ahead in summer) while the server restarts and does its night work. See you at 6 am!";
   var shown = null;
   function showClosed(msg, title, kind) {
     if (shown && shown.getAttribute("data-kind") !== (kind || "")) hideClosed();
@@ -461,7 +461,7 @@
     document.cookie = k + "=" + encodeURIComponent(v) + "; path=/; max-age=172800; samesite=lax; secure" + dom;
     ls(k, v);
   }
-  function today() { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
+  function today() { try { return new Intl.DateTimeFormat("en-CA", { timeZone: "UTC" }).format(new Date()); } catch (e) { return new Date().toISOString().slice(0, 10); } }
   function days(t) { return Math.ceil((new Date(t) - Date.now()) / 86400000); }
   function show(rs) {
     var red = rs.some(function (r) { return r.status === "grace"; }), r0 = rs[0];
