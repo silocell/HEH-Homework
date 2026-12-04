@@ -198,6 +198,13 @@ button,input,select,textarea{font:inherit;color:inherit}
   letter-spacing:-.02em;
   text-wrap:balance;
 }
+/* live service status on the sign-in card (from the status page's health check) */
+.gate-status{display:flex;align-items:center;gap:8px;margin:-14px 0 20px;font-size:.8rem;color:var(--ink-soft);min-height:1.3em}
+.gate-status .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;background:#94a3b8}
+.gate-status.up .dot{background:#16a34a}.gate-status.warn .dot{background:#d97706}
+.gate-status.down .dot{background:#dc2626}.gate-status.sleep .dot{background:#6366f1}
+.gate-status .txt{flex:1}
+.gate-status a{color:inherit;font-weight:600;white-space:nowrap}
 .gate-card .sub{
   color:var(--ink-soft);
   font-size:.875rem;
@@ -1536,6 +1543,7 @@ body.gsc-overflow-hidden{overflow:auto!important}
     <p class="gate-hand" aria-hidden="true">for Hatch End High pupils</p>
     <h1>Homework Launchpad</h1>
     <p class="sub" id="gateSub">Sign in to pick up where you left off.</p>
+    <p class="gate-status" id="gateStatus" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="txt">Checking the server…</span><a href="https://status.civilinitiatives.org/" target="_blank" rel="noopener">Status ›</a></p>
     <button type="button" class="btn ms" id="msBtn">
       <svg viewBox="0 0 23 23" aria-hidden="true"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M12 1h10v10H12z"/><path fill="#00a4ef" d="M1 12h10v10H1z"/><path fill="#ffb900" d="M12 12h10v10H12z"/></svg>
       Sign in with Microsoft
@@ -7112,5 +7120,30 @@ setTimeout(featureCards, 1500);
 })();
 </script>
 <script src="https://chausima.com/apps.js?v=1" defer></script>
+<script>
+/* Sign-in card: is everything working right now? Reads the same public health check as
+   status.civilinitiatives.org (only up / asleep / down per part - nothing private). */
+(function(){
+  var box = document.getElementById("gateStatus"); if(!box || !window.fetch) return;
+  var txt = box.querySelector(".txt");
+  function show(cls, msg){ box.className = "gate-status " + cls; txt.textContent = msg; }
+  function check(){
+    var gate = document.getElementById("gate"); if(gate && gate.hidden) return;
+    var ctl = window.AbortController ? new AbortController() : null, t = setTimeout(function(){ if(ctl) ctl.abort(); }, 8000);
+    fetch("https://hehs-live.duckdns.org/hwl-admin/health", { cache:"no-store", signal: ctl ? ctl.signal : undefined })
+      .then(function(r){ clearTimeout(t); if(!r.ok) throw 0; return r.json(); })
+      .then(function(h){
+        var bad = (h.services || []).filter(function(x){ return x.state !== "up"; }).map(function(x){ return x.name; });
+        if(h.lock) show("down", "Lockdown is on - signing in may not work.");
+        else if(h.restarting) show("warn", "The server is restarting - back in a few minutes.");
+        else if(h.phase === "sleep" || h.phase === "deep") show("sleep", "The server is asleep for the night - back at 06:00 UTC.");
+        else if(bad.length) show("warn", "Some things aren't working: " + bad.slice(0, 2).join(", ") + (bad.length > 2 ? " and more" : "") + ".");
+        else if(h.phase === "maint") show("warn", "Night maintenance - everything works, maybe a bit slower.");
+        else show("up", "Everything's working.");
+      }, function(){ clearTimeout(t); show("down", "Can't reach the server right now. Signing in may not work."); });
+  }
+  check(); setInterval(function(){ if(!document.hidden) check(); }, 60000);
+})();
+</script>
 </body>
 </html>
