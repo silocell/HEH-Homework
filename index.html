@@ -1676,7 +1676,7 @@ body.gsc-overflow-hidden{overflow:auto!important}
       <span data-chausima-apps></span>
       <span class="sync" id="syncPill" title="Sync status"><span class="sync-dot"></span><span id="syncText">Synced</span></span>
       <a class="ghost-btn" id="moreBtn" hidden></a>
-      <button class="ghost-btn" id="labBtn" type="button" hidden>Lab</button>
+      <button class="ghost-btn" id="labBtn" type="button" hidden>Status</button>
       <button class="ghost-btn" id="themeBtn" type="button">Dark mode</button>
       <button class="ghost-btn" id="quickBtn" type="button" title="Sign in another device with a code">Quick sign-in</button>
       <button class="ghost-btn" id="switchBtn" type="button">Sign out</button>
@@ -4277,12 +4277,8 @@ function readerSrc(href){
   var u;
   try{ u = new URL(href, location.href); }catch(e){ return null; }
   if(u.protocol !== "https:") return null;   /* http inside https is blocked anyway */
-  /* The lab copy of this site, for the owner only: it lives on the same
-     address as this page, so it opens in the reader like a revision
-     site, purple bar and all. Nobody else is offered it. */
-  if(u.hostname === "lab.civilinitiatives.org" || (u.origin === location.origin && /^\/HEH-Launchpad-Lab(\/|$)/.test(u.pathname))){
-    return isOwner() ? u.href : null;
-  }
+  /* The HWL Systems status page (it used to be the lab copy of this site). */
+  if(u.hostname === "status.civilinitiatives.org") return u.href;
   var yt = youtubeEmbed(u);
   if(yt) return yt;
   for(var i=0;i<READABLE.length;i++){ if(onSite(u.hostname, READABLE[i])) return u.href; }
@@ -4382,7 +4378,7 @@ function fsWatch(el, btn, onLabel, offLabel){
 })();
 
 document.getElementById("labBtn").addEventListener("click",function(){
-  openInReader("https://lab.civilinitiatives.org/");
+  openInReader("https://status.civilinitiatives.org/");
 });
 
 document.getElementById("readerClose").addEventListener("click",function(){
