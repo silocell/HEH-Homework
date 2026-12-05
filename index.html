@@ -1539,6 +1539,10 @@ body.gsc-overflow-hidden{overflow:auto!important}
   background:#1a73e8; color:#fff; border-color:#1a73e8; font-weight:600; }
 #gate .btn.hwl:hover{ background:#1765cc; }
 #gate .btn.hwl svg{ width:20px; height:20px; }
+/* glass.css paints every .gate-card solid on touch screens and with less transparency; the sign-in column is meant
+   to sit straight on the page (only the Quick sign-in card is a card), so it showed as a dark box on iPads */
+html body #gate .gate-card{ background:transparent!important; border:0!important; border-radius:0!important; box-shadow:none!important;
+  -webkit-backdrop-filter:none!important; backdrop-filter:none!important; }
 #gate .hwl-note{ margin:8px 0 0; font-size:.85rem; opacity:.75; text-align:center; }
 </style>
 <link rel="stylesheet" href="polish.css?b=20261102091427">
