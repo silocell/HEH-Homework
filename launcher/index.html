@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HWL Launcher · every HWL Systems app in one place</title>
+<meta name="description" content="Download HWL Launcher for Windows, Mac or Linux: Chausima Design, Chausima Suite and the Homework Launchpad in one app.">
+<link rel="icon" href="https://raw.githubusercontent.com/silocell/HEH-Launchpad-Apps/main/launcher/icons/launcher-64.png">
+<style>
+:root{--bg:#0d1222;--bg2:#1a2450;--card:#161d33;--line:#29355c;--ink:#eef1fa;--soft:#a2abc8;--blue:#5b8cff;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:light){:root{--bg:#eef2f8;--bg2:#dbe4fb;--card:#fff;--line:#dbe2ee;--ink:#0f172a;--soft:#526079;--blue:#1f4fd8}}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(1100px 600px at 50% -20%,var(--bg2),transparent 70%),var(--bg);color:var(--ink);font:16px/1.55 var(--font)}
+main{max-width:920px;margin:0 auto;padding:48px 20px 40px}
+.hero{text-align:center}
+.hero img{width:96px;height:96px;filter:drop-shadow(0 12px 30px rgba(31,79,216,.45))}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:16px 0 8px;letter-spacing:-.02em}
+.lead{color:var(--soft);font-size:1.15rem;max-width:620px;margin:0 auto}
+.get{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:28px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:14px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);color:var(--ink);background:var(--card)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff;font-size:1.08rem}
+.btn small{font-weight:500;opacity:.8}
+.note{color:var(--soft);font-size:.9rem;text-align:center;margin:6px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:44px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h2{font-size:1.05rem;margin:0 0 6px}
+.card p{margin:0;color:var(--soft);font-size:.95rem}
+h3{margin:42px 0 12px;font-size:1.2rem}
+.all{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.all a{display:block;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+.all a b{display:block}
+.all a span{color:var(--soft);font-size:.85rem}
+details{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600}
+details p,details li{color:var(--soft);font-size:.93rem}
+code{background:var(--bg);padding:2px 6px;border-radius:6px;font-size:.88em}
+footer{text-align:center;color:var(--soft);font-size:.85rem;margin-top:40px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <img src="https://raw.githubusercontent.com/silocell/HEH-Launchpad-Apps/main/launcher/icons/launcher-256.png" alt="">
+    <h1>HWL Launcher</h1>
+    <p class="lead">Every HWL Systems app in one place: Chausima Design, Chausima Suite and the Homework Launchpad. It downloads them all while it installs, so they just open.</p>
+    <div class="get" id="get"></div>
+    <p class="note" id="note"></p>
+  </section>
+
+  <div class="cards">
+    <div class="card"><h2>Ready straight away</h2><p>Every app downloads during setup, with one progress bar. After that they open instantly, and new versions arrive by themselves.</p></div>
+    <div class="card"><h2>Design apps work offline</h2><p>Photo, Vector, Video, Slides, Sheets and the other Chausima Design apps run from your computer, even with no internet.</p></div>
+    <div class="card"><h2>Small and fast</h2><p>Written in Rust. Under 4 MB to download, and it uses the web engine already on your computer.</p></div>
+  </div>
+
+  <h3>Every download</h3>
+  <div class="all">
+    <a id="dWin" href="#"><b>Windows</b><span>HWLLauncher.exe · Windows 10 and 11</span></a>
+    <a id="dStore" href="#"><b>Microsoft Store</b><span>Installs and updates through the Store</span></a>
+    <a id="dMac" href="#"><b>Mac</b><span>HWLLauncher.dmg · Apple chip and Intel</span></a>
+    <a id="dImg" href="#"><b>Linux (AppImage)</b><span>Any Linux with WebKitGTK 4.1</span></a>
+    <a id="dDeb" href="#"><b>Ubuntu / Debian</b><span>.deb · Ubuntu 22.04+, Debian 12+</span></a>
+  </div>
+
+  <details><summary>Windows says "Windows protected your PC"</summary><p>That's SmartScreen being careful with a new app. Press <b>More info</b>, then <b>Run anyway</b>. HWL Launcher installs itself just for you (no admin needed) and adds itself to the Start menu and your desktop. Remove it in Settings › Apps. Or use the Microsoft Store version.</p></details>
+  <details><summary>Mac says it can't check the app</summary><p>Open the DMG and drag HWL Launcher into Applications. The first time, macOS blocks it because it isn't from the App Store: try to open it once, then go to <b>System Settings › Privacy &amp; Security</b> and press <b>Open Anyway</b>.</p></details>
+  <details><summary>Linux</summary><p>On Ubuntu or Debian: <code>sudo apt install ./hwl-launcher_1.0.0_amd64.deb</code>. Or make the AppImage runnable and open it: <code>chmod +x HWLLauncher-x86_64.AppImage</code>; it adds itself to your app menu.</p></details>
+  <details><summary>Phones and tablets</summary><p>The Android and iPhone/iPad versions are on their way. Until then every app also works in your browser.</p></details>
+
+  <footer>Developed by Chausima, HWL Systems · <span id="home"></span></footer>
+</main>
+<script>
+(function () {
+  "use strict";
+  var B = "https://github.com/silocell/HEH-Launchpad-Apps/raw/rust-builds/";
+  var STORE = "";   /* the Store link once HWL Launcher is listed, e.g. https://apps.microsoft.com/detail/9XXXXXXXXXXX */
+  var d = { win: B + "HWLLauncher.exe", mac: B + "HWLLauncher.dmg", img: B + "HWLLauncher-x86_64.AppImage", deb: B + "hwl-launcher_1.0.0_amd64.deb" };
+  var $ = function (id) { return document.getElementById(id); };
+  $("dWin").href = d.win; $("dMac").href = d.mac; $("dImg").href = d.img; $("dDeb").href = d.deb;
+  if (STORE) $("dStore").href = STORE; else { $("dStore").removeAttribute("href"); $("dStore").querySelector("span").textContent = "Coming soon"; $("dStore").style.opacity = ".6"; }
+
+  var ua = navigator.userAgent, p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+  var os = /android/i.test(ua) ? "android" : /iphone|ipad|ipod/i.test(ua) || (/mac/i.test(p) && navigator.maxTouchPoints > 1) ? "ios" :
+           /win/i.test(p) || /windows/i.test(ua) ? "windows" : /mac/i.test(p) ? "mac" : /linux|x11/i.test(p + ua) ? "linux" : "";
+  function btn(href, text, sub, main) {
+    return '<a class="btn' + (main ? " main" : "") + '" href="' + href + '">' + text + (sub ? " <small>" + sub + "</small>" : "") + "</a>";
+  }
+  var g = "", n = "";
+  if (os === "windows") { g = btn(d.win, "Download for Windows", "2.4 MB", true) + (STORE ? btn(STORE, "Get it from Microsoft Store") : ""); n = "Windows 10 and 11. Installs just for you, no admin needed."; }
+  else if (os === "mac") { g = btn(d.mac, "Download for Mac", "3.4 MB", true); n = "macOS 11 or newer, Apple chip and Intel."; }
+  else if (os === "linux") { g = btn(d.img, "Download AppImage", "", true) + btn(d.deb, "Ubuntu / Debian (.deb)"); n = "Needs WebKitGTK 4.1, already on most desktops."; }
+  else if (os === "android" || os === "ios") { g = btn(location.hostname.indexOf("chausima") >= 0 ? "https://chausima.com/" : "https://civilinitiatives.org/", "Open the apps in your browser", "", true); n = "HWL Launcher for phones and tablets is on its way. Open this page on a computer to download it."; }
+  else { g = btn("#dWin", "See every download", "", true); }
+  $("get").innerHTML = g; $("note").textContent = n;
+  var chz = location.hostname.indexOf("chausima") >= 0;
+  $("home").innerHTML = chz ? '<a href="https://chausima.com/">Chausima</a>' : '<a href="https://civilinitiatives.org/">Homework Launchpad</a>';
+})();
+</script>
+</body>
+</html>
