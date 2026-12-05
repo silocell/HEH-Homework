@@ -1317,6 +1317,10 @@ body.gsc-overflow-hidden{overflow:auto!important}
 .suiteapps a{font-size:.78rem;font-weight:700;color:#fff;text-decoration:none;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);padding:4px 10px;border-radius:999px;line-height:1.3}
 .suiteapps a:hover,.suiteapps a:focus-visible{background:rgba(255,255,255,.3);outline:none}
 .suitecard a.playgo{text-decoration:none}
+/* Chausima Design: same layout as the Suite card (stretch link + app chips), its own colours */
+.playcard.suitecard.designcard{background:linear-gradient(110deg,#be123c 0%,#c2410c 50%,#a16207 100%);box-shadow:0 10px 30px -12px rgba(194,65,12,.75)}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .playcard.suitecard.designcard{background:linear-gradient(110deg,#881337 0%,#7c2d12 50%,#713f12 100%)} }
+:root[data-theme="dark"] .playcard.suitecard.designcard{background:linear-gradient(110deg,#881337 0%,#7c2d12 50%,#713f12 100%)}
 .shopicon{flex:0 0 auto;z-index:1;font-size:2rem;line-height:1;filter:drop-shadow(0 3px 0 rgba(0,0,0,.18))}
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .shopcard{background:linear-gradient(110deg,#78350f 0%,#831843 55%,#4c1d95 100%)} }
 :root[data-theme="dark"] .shopcard{background:linear-gradient(110deg,#78350f 0%,#831843 55%,#4c1d95 100%)}
@@ -1762,6 +1766,21 @@ body.gsc-overflow-hidden{overflow:auto!important}
       </span>
     </span>
     <a class="playgo" href="https://suite.civilinitiatives.org/" tabindex="-1" aria-hidden="true">Open</a>
+  </div>
+
+  <div class="playcard suitecard designcard" id="designCard">
+    <span class="shopicon" aria-hidden="true">🎨</span>
+    <span class="playwords">
+      <strong><a class="stretch" href="https://design.civilinitiatives.org/">Chausima Design</a></strong>
+      <span>16 free design apps in your browser: photos, drawing, slides, music, CAD and more.</span>
+      <span class="suiteapps" aria-label="Open a design app">
+        <a href="https://design.civilinitiatives.org/apps/photo/">🖼️ Photo</a>
+        <a href="https://design.civilinitiatives.org/apps/vector/">✒️ Vector</a>
+        <a href="https://design.civilinitiatives.org/apps/video/">🎬 Video</a>
+        <a href="https://design.civilinitiatives.org/apps/audio/">🎵 Audio</a>
+      </span>
+    </span>
+    <a class="playgo" href="https://design.civilinitiatives.org/" tabindex="-1" aria-hidden="true">Design</a>
   </div>
 
   <a class="playcard shopcard" id="shopCard" href="https://shop.civilinitiatives.org/">
