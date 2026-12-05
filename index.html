@@ -1533,6 +1533,14 @@ body.gsc-overflow-hidden{overflow:auto!important}
   #dash .panel,#dash .playcard,#dash .greeting{scroll-margin-top:64px}
 }
 </style>
+<style>
+/* the one sign-in button: off to auth.chausima.com and back here signed in */
+#gate .btn.hwl{ display:flex; align-items:center; justify-content:center; gap:10px; text-decoration:none;
+  background:#1a73e8; color:#fff; border-color:#1a73e8; font-weight:600; }
+#gate .btn.hwl:hover{ background:#1765cc; }
+#gate .btn.hwl svg{ width:20px; height:20px; }
+#gate .hwl-note{ margin:8px 0 0; font-size:.85rem; opacity:.75; text-align:center; }
+</style>
 <link rel="stylesheet" href="polish.css?b=20261102091427">
 <link rel="stylesheet" href="https://civilinitiatives.org/glass.css?b=20261114a">
 </head>
@@ -1548,11 +1556,16 @@ body.gsc-overflow-hidden{overflow:auto!important}
     <h1>Homework Launchpad</h1>
     <p class="sub" id="gateSub">Sign in to pick up where you left off.</p>
     <p class="gate-status" id="gateStatus" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span class="txt">Checking the server…</span><a href="https://status.civilinitiatives.org/" target="_blank" rel="noopener">Status ›</a></p>
-    <button type="button" class="btn ms" id="msBtn">
+    <a class="btn hwl" id="hwlBtn" href="https://auth.chausima.com/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" fill="currentColor"/></svg>
+      Sign in
+    </a>
+    <p class="hwl-note">One HWL Systems sign-in: school Microsoft, Google, Chausima or a password.</p>
+    <button type="button" class="btn ms" id="msBtn" hidden>
       <svg viewBox="0 0 23 23" aria-hidden="true"><path fill="#f25022" d="M1 1h10v10H1z"/><path fill="#7fba00" d="M12 1h10v10H12z"/><path fill="#00a4ef" d="M1 12h10v10H1z"/><path fill="#ffb900" d="M12 12h10v10H12z"/></svg>
       Sign in with Microsoft
     </button>
-    <button type="button" class="btn ms chz" id="chzBtn" aria-expanded="false" aria-controls="chzForm">
+    <button type="button" class="btn ms chz" id="chzBtn" hidden aria-expanded="false" aria-controls="chzForm">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#c8312b"/><path d="M16.6 8.2a5.4 5.4 0 1 0 0 7.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>
       Sign in with Chausima
     </button>
@@ -1569,7 +1582,7 @@ body.gsc-overflow-hidden{overflow:auto!important}
     </form>
     <p class="gate-error" id="gateError"></p>
 
-    <p class="pw-switch" id="pwSwitch">
+    <p class="pw-switch" id="pwSwitch" hidden>
       <button type="button" class="otherlink" id="showPw">Use a password instead</button>
     </p>
 
@@ -1601,7 +1614,7 @@ body.gsc-overflow-hidden{overflow:auto!important}
          nothing, and nothing is what gets filed as "unknown". -->
     <details class="about" id="about">
       <summary>What is this site?</summary>
-      <p>The Homework Launchpad, developed by <b>HWL Systems</b>: homework tools, the Suite and Launchpad AI for pupils at Hatch End High School. Sign in with your school Microsoft login.</p>
+      <p>The Homework Launchpad, developed by <b>HWL Systems</b>: homework tools, the Suite and Launchpad AI for pupils at Hatch End High School. Sign in with your school Microsoft login, Google, Chausima or a password.</p>
       <p>No adverts, nothing to buy, no tracking. The code is readable at <a href="https://github.com/silocell/HEH-Homework" rel="noopener">github.com/silocell/HEH-Homework</a>; the games are open source.</p>
       <p><a href="about.html">More for teachers and parents: what it does and how pupils are kept safe →</a></p>
     </details>
@@ -2773,6 +2786,17 @@ function isNetworkError(e){
    What stops them signing in is the account check on the server, not any
    of this.
    ------------------------------------------------------------------- */
+/* Sign in: the HWL Systems sign-in page (auth.chausima.com) signs you in and sends you back here,
+   where Supabase picks the session up from the address. */
+(function(){
+  var a = document.getElementById("hwlBtn"); if(!a) return;
+  function set(){ a.href = "https://auth.chausima.com/?next=" + encodeURIComponent(location.origin + location.pathname + location.search); }
+  set(); a.addEventListener("click", set);
+})();
+/* The spare door (#spare, or 5 taps on the title) brings back the old ways in, in case auth.chausima.com is down. */
+function openSpare(){
+  ["spareWrap","msBtn","chzBtn","pwSwitch"].forEach(function(id){ var e = document.getElementById(id); if(e) e.hidden = false; });
+}
 var showPw = document.getElementById("showPw");
 if(showPw) showPw.addEventListener("click", function(){
   var form = document.getElementById("loginForm");
@@ -2794,8 +2818,7 @@ if(showPw) showPw.addEventListener("click", function(){
 })();
 
 if(location.hash === "#spare"){
-  var spare = document.getElementById("spareWrap");
-  if(spare) spare.hidden = false;
+  openSpare();
 }
 /* The same spare door without typing #spare (the apps have no address
    bar): tap the "Homework Launchpad" title 5 times within 3 seconds. */
@@ -2808,8 +2831,7 @@ if(location.hash === "#spare"){
     taps = taps.filter(function(t){ return now - t < 3000; }); taps.push(now);
     if(taps.length >= 5){
       taps = [];
-      var w = document.getElementById("spareWrap");
-      if(w){ w.hidden = false; var g = document.getElementById("googleBtn"); if(g) g.focus(); }
+      openSpare(); var g = document.getElementById("msBtn"); if(g) g.focus();
     }
   });
 })();
