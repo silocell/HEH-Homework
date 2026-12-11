@@ -1580,6 +1580,7 @@ html body #gate .gate-card{ background:transparent!important; border:0!important
 </style>
 <link rel="stylesheet" href="polish.css?b=20261102091427">
 <link rel="stylesheet" href="redesign.css?v=1">
+<link rel="stylesheet" href="lp-boost.css?v=1">
 <link rel="stylesheet" href="https://civilinitiatives.org/glass.css?b=20261114a">
 </head>
 <body>
@@ -4912,6 +4913,7 @@ function renderTodos(){
     var li = document.createElement("li");
     var overdue = item.due && item.due < today;
     li.className = "todo-item" + (item.done ? " done" : "") + (overdue ? " overdue" : "");
+    li.setAttribute("data-due", item.due || "");
     var subj = todoSubject(item.text);
     if(subj){
       li.setAttribute("data-subject", subj.name);
@@ -7261,6 +7263,7 @@ setTimeout(featureCards, 1500);
   addEventListener("load", function(){ var d = document.getElementById("dash"); if(d) mo.observe(d, { attributes: true, attributeFilter: ["hidden"], subtree: true, childList: true }); });
 })();
 </script>
+<script src="lp-boost.js?v=1"></script>
 <script src="https://chausima.com/apps.js?v=1" defer></script>
 <script>
 /* Sign-in card: is everything working right now? Reads the same public health check as
