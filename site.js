@@ -348,7 +348,7 @@
       if (st && st.restarting) return restartScreen(st);
       if (restartOver()) return;
       if (st && st.lock) {   // master switch: the server has been shut down, so nobody gets in (unsaved work isn't kept)
-        showClosed("Couldn't connect to the server. " + (st.msg || "Lockdown is on, so the Launchpad is switched off for now. Please check back later."), "Lockdown is on 🔒", "lock");
+        showClosed("Couldn't connect to the server. " + (st.msg || "Lockdown is on, so the Launchpad is switched off for now. Please check back later."), "Lockdown is on", "lock");
         wasLocked = true;
         if (!restartPoll) restartPoll = setInterval(function () { if (!document.hidden) checkLock(); }, 20000);
         return;
@@ -359,7 +359,7 @@
   }
   function checkOpen() {
     if (sleepingNow() && needsServer()) {
-      isOwner(sessionEmail()).then(function (owner) { if (owner) hideClosed(); else showClosed(SLEEP_MSG, "The Launchpad is asleep 😴"); });
+      isOwner(sessionEmail()).then(function (owner) { if (owner) hideClosed(); else showClosed(SLEEP_MSG, "The Launchpad is asleep"); });
       return;
     }
     if (ownGate) { hideClosed(); return; }
@@ -388,7 +388,7 @@
         "#hehSuiteBar button{border:0;background:transparent;color:#94a3b8;font-size:1.2rem;cursor:pointer;padding:2px 6px}");
       var bar = document.createElement("div"); bar.id = "hehSuiteBar"; bar.setAttribute("role", "status");
       bar.innerHTML = "<span><b>You're on the school network, where the Suite is blocked.</b> Write, Grid, Present and the other Suite apps won't open in the browser here. Install the Launchpad app instead.</span>" +
-        "<a href=\"/app/\">Install the app</a><button type=\"button\" aria-label=\"Hide for today\">✕</button>";
+        "<a href=\"/app/\">Install the app</a><button type=\"button\" aria-label=\"Hide for today\">×</button>";
       bar.querySelector("button").onclick = function () { bar.remove(); ls("hl.suitebar.off", new Date().toDateString()); };
       document.body.appendChild(bar);
     };
@@ -413,7 +413,7 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
 })();
 
-/* 💬 Help: the support chat on the dashboard, the About page and the HWL Learning
+/* Help: the support chat on the dashboard, the About page and the HWL Learning
    hub pages (not inside games, where it would sit on top of the controls). */
 (function () {
   var h = location.hostname, p = location.pathname;
@@ -424,7 +424,7 @@
   (document.head || document.documentElement).appendChild(s);
 })();
 
-/* 🏦 Launchpad Bank reminders: on every sign-in and the first visit each day, if a bank bill is due
+/* Launchpad Bank reminders: on every sign-in and the first visit each day, if a bank bill is due
    within 5 days (or is overdue), a banner says so and links to the Bank in the Shop. The Shop shows
    its own banner, so not there. */
 (function () {
@@ -478,9 +478,9 @@
       "#hehBankBar button{border:0;background:transparent;color:inherit;opacity:.7;font-size:1.2rem;cursor:pointer;padding:2px 6px}";
     document.head.appendChild(st);
     var bar = document.createElement("div"); bar.id = "hehBankBar"; bar.className = red ? "red" : ""; bar.setAttribute("role", "alert");
-    var t = document.createElement("span"); t.textContent = (red ? "⛔ " : "🏦 ") + msg; bar.appendChild(t);
+    var t = document.createElement("span"); if (window.SKI) t.innerHTML = SKI(red ? "warn" : "money") + " "; t.appendChild(document.createTextNode(msg)); bar.appendChild(t);
     var a = document.createElement("a"); a.href = "https://shop.civilinitiatives.org/#bank"; a.textContent = "Pay now"; bar.appendChild(a);
-    var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Hide"); x.textContent = "✕";
+    var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", "Hide"); x.textContent = "×";
     x.onclick = function () { bar.remove(); }; bar.appendChild(x);
     document.body.appendChild(bar);
   }

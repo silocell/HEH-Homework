@@ -1,0 +1,64 @@
+/* Homework Launchpad, December 2026: the same language as chausima.com.
+   Warm paper, deep ink, five colours from the C (Launchpad leads with indigo), Fraunces headings,
+   Atkinson Hyperlegible text, drawn icons. Loaded last so it settles the older styles. */
+:root{--grid:transparent!important;--kumkum:#C2412D;--marigold:#E39B2D;--jade:#2B7A64;--indigo:#33408F;--plum:#7A3D73}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .18 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")!important}
+h1,h2,h3,.panel-title{font-optical-sizing:auto}
+
+/* top bar */
+#dash .topbar{background:color-mix(in srgb,var(--card) 88%,transparent)!important;border:1px solid var(--rule)!important;border-radius:999px!important;box-shadow:var(--shadow)!important}
+#dash .topbar .ghost-btn{border-radius:999px;border-color:transparent;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+
+/* greeting: a big hello, no box */
+#dash .greeting{background:none!important;border:0!important;box-shadow:none!important;padding:18px 4px 6px!important}
+#dash .greeting::before,#dash .greeting::after{display:none!important}
+#dash .greeting h2{font-family:var(--font-display);font-weight:600;font-size:clamp(2.4rem,6vw,3.6rem)!important;letter-spacing:-.035em;line-height:1;color:var(--ink)}
+#dash .greeting .meta{font:700 .75rem var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--margin);margin-top:8px}
+
+/* "New" bar */
+#dash .newbar{background:var(--card)!important;border:1px solid var(--rule)!important;border-radius:16px!important;box-shadow:var(--shadow)}
+#dash .newbar .nb-tag{background:var(--marigold)!important;color:#1F1A2E!important}
+
+/* search */
+#dash .searchbar input{border-radius:999px!important;background:var(--card)!important;border:1.5px solid var(--rule)!important;padding-left:20px!important}
+#dash .searchbar input:focus{border-color:var(--accent)!important;box-shadow:0 0 0 4px var(--accent-soft)!important}
+#dash .searchbar .btn,#dash .btn{border-radius:999px!important}
+
+/* the big app cards: calm surfaces with one coloured icon tile, not rainbow gradients */
+#dash .playcard,#dash .playcard.learncard,#dash .playcard.makercard,#dash .playcard.shopcard,#dash .playcard.aicard,#dash .playcard.suitecard,#dash .playcard.suitecard.designcard{
+  background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--rule)!important;border-radius:22px!important;
+  box-shadow:var(--shadow)!important;padding:18px 20px!important;gap:16px!important}
+#dash .playcard::after,#dash .playcard::before{display:none!important}
+#dash .playcard:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 18%,var(--rule))!important}
+#dash .shopicon{width:52px;height:52px;border-radius:16px;display:grid!important;place-items:center;font-size:1.55rem!important;color:#fff;filter:none!important;flex:none;background:var(--tile,var(--indigo))}
+#dash #playCard{--tile:var(--kumkum)}
+#dash #learnCard{--tile:var(--jade)}
+#dash #skCodeCard{--tile:#3F7FA6}
+#dash #aiCard{--tile:var(--plum)}
+#dash #makerCard{--tile:#B86A2E}
+#dash #suiteCard{--tile:var(--indigo)}
+#dash #designCard{--tile:var(--marigold)}
+#dash #shopCard{--tile:#9B3B6E}
+#dash .playwords strong{font-family:var(--font-display);font-weight:600;font-size:1.45rem;letter-spacing:-.02em;color:var(--ink)}
+#dash .playwords strong a{color:inherit}
+#dash .playwords span{color:var(--ink-soft);opacity:1;font-size:.9rem}
+#dash .playgo{background:var(--accent)!important;color:var(--on-accent)!important;border-radius:999px!important;font-family:var(--font-body)!important;font-weight:700!important;box-shadow:none!important}
+#dash .suiteapps a{background:color-mix(in srgb,var(--ink) 6%,transparent)!important;color:var(--ink)!important;border:0!important;border-radius:999px!important;font-weight:700}
+#dash .suiteapps a:hover{background:var(--accent-soft)!important;color:var(--accent)!important}
+#dash .suiteapps .ico-i{color:var(--tile,var(--accent))}
+/* the first card leads: ink background, like the Mail card on chausima.com */
+#dash #playCard{background:var(--ink)!important;border-color:var(--ink)!important}
+#dash #playCard .playwords strong{color:var(--paper)}
+#dash #playCard .playwords span{color:color-mix(in srgb,var(--paper) 75%,transparent)}
+#dash #playCard .playgo{background:var(--kumkum)!important;color:#fff!important}
+
+/* panels */
+#dash .panel{background:var(--card)!important;border:1px solid var(--rule)!important;border-radius:22px!important;box-shadow:var(--shadow)!important}
+#dash .panel-title{font:700 .74rem var(--font-body)!important;letter-spacing:.14em!important;text-transform:uppercase;color:var(--margin)!important}
+#dash .panel input,#dash .panel textarea{border-radius:12px}
+#dash .panel .btn{background:var(--accent);color:var(--on-accent)}
+
+/* games grid tiles from extras.js */
+.x-gicon{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-size:1.25rem}
+.pf-shop-ic,.pf-ach-ic{display:inline-grid;place-items:center;color:var(--accent)}
+.hls-btn .ico-i{margin-right:2px}

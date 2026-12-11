@@ -1,4 +1,4 @@
-/* support.js - the 💬 Help button on the Launchpad.
+/* support.js - the Help button on the Launchpad.
    A small chat in the corner that answers questions about the site.
    - Signed in and the server has it: asks Launchpad AI (hwchat, action "support"),
      which knows the Launchpad, is free, and goes through the same safety check
@@ -14,9 +14,9 @@
 
   var FAQ = [
     [/pence|pounds|coins?|money|earn|points/i, "You earn 1p for every right answer in HWL Learning (Brainstorm Maths, XP Reader, Chemically Scientific, Word Passport, Times Tables and the rest). Pence add up into Launchpad Pounds, which you can spend in the Shop and the Game Maker."],
-    [/homework|due|week|friday|deadline/i, "Homework in the HWL Learning apps runs from Friday 9am to the next Friday 9am. Open 🎒 My homework on learn.civilinitiatives.org to see what's set and how far you've got. Anything you get wrong comes back at the end so you can fix it."],
+    [/homework|due|week|friday|deadline/i, "Homework in the HWL Learning apps runs from Friday 9am to the next Friday 9am. Open My homework on learn.civilinitiatives.org to see what's set and how far you've got. Anything you get wrong comes back at the end so you can fix it."],
     [/password|log ?in|sign ?in|locked|can'?t get in|account/i, "If you can't sign in, ask a Launchpad helper or your teacher - they can check your account. For safety, passwords are never reset by email, even if you ask the help desk."],
-    [/report|rude|bully|unsafe|inappropriate/i, "Use the ⚑ Report button next to any message, board post, picture or game. It goes straight to the people who look after the site. If something is serious or upsetting, tell a teacher or a trusted adult too."],
+    [/report|rude|bully|unsafe|inappropriate/i, "Use the Report button next to any message, board post, picture or game. It goes straight to the people who look after the site. If something is serious or upsetting, tell a teacher or a trusted adult too."],
     [/game ?maker|make (a |my |your )?(own )?games?|my game/i, "The Game Maker (sandbox.civilinitiatives.org) builds a game from your idea. A safeguard checks the idea first, then Claude builds it - usually within the hour. It costs Pounds, and if it can't be built you get them back."],
     [/launchpad ai|\bai\b|chatbot|claude/i, "Launchpad AI (ai.civilinitiatives.org) helps with homework: explanations, revision and writing help. The free AIs cost nothing; Claude costs a few pence per answer. It never sees your personal details - they're taken out first."],
     [/lag|slow|crash|freez|smooth|phone/i, "If the site feels slow, open the dashboard's Smoothness setting and pick Smooth or Lite - it turns off the heavy effects. Auto picks for you based on your device."],
@@ -40,7 +40,7 @@
     ".hls-desk{display:block;text-align:center;font-size:13px;padding:0 12px 10px;color:inherit;opacity:.8}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
-  var btn = document.createElement("button"); btn.type = "button"; btn.className = "hls-btn"; btn.textContent = "💬 Help"; btn.setAttribute("aria-label", "Open Launchpad help");
+  var btn = document.createElement("button"); btn.type = "button"; btn.className = "hls-btn"; if (window.SKI) btn.innerHTML = SKI("chat") + " Help"; else btn.textContent = "Help"; btn.setAttribute("aria-label", "Open Launchpad help");
   var box = null, log, input, history = [], busy = false;
 
   function add(role, text) { var m = document.createElement("div"); m.className = "hls-m " + role; m.textContent = text; log.appendChild(m); log.scrollTop = log.scrollHeight; return m; }
@@ -75,7 +75,7 @@
   function open() {
     if (box) { box.hidden = false; btn.hidden = true; input.focus(); return; }
     box = document.createElement("div"); box.className = "hls-box"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Launchpad help");
-    var h = document.createElement("div"); h.className = "hls-h"; var t = document.createElement("span"); t.textContent = "💬 Launchpad help"; h.appendChild(t);
+    var h = document.createElement("div"); h.className = "hls-h"; var t = document.createElement("span"); t.textContent = "Launchpad help"; h.appendChild(t);
     var x = document.createElement("button"); x.type = "button"; x.className = "hls-x"; x.textContent = "×"; x.setAttribute("aria-label", "Close help"); x.onclick = close; h.appendChild(x);
     log = document.createElement("div"); log.className = "hls-log"; log.setAttribute("aria-live", "polite");
     var f = document.createElement("form"); f.className = "hls-f";

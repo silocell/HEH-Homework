@@ -35,7 +35,7 @@
     S = st; keep({ look: st.look, pts: st.pts, pounds: st.pounds, role: st.role });
     paintButton();
     var sb2 = document.getElementById("shopBal");
-    if (sb2 && st.pts != null) sb2.textContent = "You have " + Number(st.pts).toLocaleString() + "p and 🪙 " + Number(st.pounds || 0).toLocaleString() + " - spend, trade, or check your wallet.";
+    if (sb2 && st.pts != null) sb2.textContent = "You have " + Number(st.pts).toLocaleString() + "p and " + Number(st.pounds || 0).toLocaleString() + " Launchpad Pounds - spend, trade, or check your wallet.";
     var me = user().uid;
     if (me && st.look) { LOOKS[me] = { look: st.look, at: Date.now() }; redecorate(me); }
     if (A()) A().ready.then(function(){ A().applyTheme(S.look); });
@@ -114,7 +114,7 @@
     if (S) {
       var bank = el("span", "pf-pts");
       bank.appendChild(el("span", null, (S.pts || 0).toLocaleString() + "p"));
-      bank.appendChild(el("span", "pf-lp", "🪙 " + (S.pounds || 0) + " Launchpad Pound" + (S.pounds === 1 ? "" : "s")));
+      bank.appendChild(el("span", "pf-lp", (S.pounds || 0) + " Launchpad Pound" + (S.pounds === 1 ? "" : "s")));
       who.appendChild(bank);
     }
     me.appendChild(who);
@@ -122,7 +122,7 @@
 
     var go = el("a", "pf-shop");
     go.href = SHOP;
-    go.appendChild(el("span", "pf-shop-ic", "🛍️"));
+    var shopIc = el("span", "pf-shop-ic"); shopIc.innerHTML = window.SKI ? SKI("bag", "1.4em") : ""; go.appendChild(shopIc);
     var t = el("span");
     t.appendChild(el("b", null, "Open the Launchpad Shop"));
     t.appendChild(el("small", null, "Over a thousand things for your picture - characters, hats, frames, themes. Rare ones are rare."));
@@ -132,7 +132,7 @@
     if (!S || !S.rules) { sheet.appendChild(el("p", "pf-muted", "Loading…")); return; }
 
     var tabs = el("div", "pf-tabs"); tabs.setAttribute("role", "tablist");
-    [["me", "🪙 Earning"], ["ach", "🏅 Achievements"]].forEach(function(p){
+    [["me", "Earning"], ["ach", "Achievements"]].forEach(function(p){
       var b = el("button", "pf-tab", p[1]); b.type = "button";
       b.setAttribute("role", "tab"); b.setAttribute("aria-selected", tab === p[0] ? "true" : "false");
       b.addEventListener("click", function(){ tab = p[0]; paintSheet(); });
@@ -149,7 +149,7 @@
     box.appendChild(el("b", null, "Today: " + right + " right answer" + (right === 1 ? "" : "s") + " = " + right + "p"));
     box.appendChild(el("p", null, "Pence (p): 1p for every right answer in HWL Learning (Brainstorm Maths and its times tables, XP Reader, Chemically Scientific, Word Passport, Word Dragons, Map Quest, Battle Stories, flash cards), " +
       "and 1-3p a round in the Arcade and Scratch games (up to 10p per game a day)."));
-    box.appendChild(el("p", null, "🪙 Launchpad Pounds are rare: every right answer has a small lucky chance of one (up to 3 a day), and achievements always pay them. The fun games never do."));
+    box.appendChild(el("p", null, "Launchpad Pounds are rare: every right answer has a small lucky chance of one (up to 3 a day), and achievements always pay them. The fun games never do."));
     today.forEach(function(t){
       var row = el("div", "pf-subj");
       row.appendChild(el("span", null, t.subject.charAt(0).toUpperCase() + t.subject.slice(1)));
@@ -165,14 +165,14 @@
     var list = el("div", "pf-achs");
     (S.achievements || []).slice().sort(function(a, b){ return (a.done - b.done) || (b.have / b.need - a.have / a.need); }).forEach(function(a){
       var row = el("div", "pf-ach" + (a.done ? " done" : ""));
-      row.appendChild(el("span", "pf-ach-ic", a.done ? "🏅" : "🔒"));
+      var achIc = el("span", "pf-ach-ic"); achIc.innerHTML = window.SKI ? SKI(a.done ? "trophy" : "lock", "1.3em") : ""; row.appendChild(achIc);
       var mid = el("div", "pf-ach-mid");
       mid.appendChild(el("b", null, a.name));
       mid.appendChild(el("small", null, a.says + (a.unlocks && a.unlocks.length ? " · unlocks " + a.unlocks.join(", ") : "") + " · " + a.have + " / " + a.need));
       var bar = el("span", "pf-bar"); var fill = el("span"); fill.style.width = Math.round(100 * a.have / a.need) + "%"; bar.appendChild(fill);
       mid.appendChild(bar);
       row.appendChild(mid);
-      row.appendChild(el("span", "pf-ach-r", (a.done ? "✓ " : "") + "🪙 " + a.reward));
+      row.appendChild(el("span", "pf-ach-r", (a.done ? "✓ " : "") + a.reward + " LP"));
       list.appendChild(row);
     });
     sheet.appendChild(list);

@@ -699,29 +699,29 @@
     function tile(icon, name, sub, go, soon){
       var t = el(typeof go === "string" ? "a" : "button", "x-gtile" + (soon ? " soon" : ""));
       if (typeof go === "string") { t.href = go; } else { t.type = "button"; if (go) t.addEventListener("click", go); else t.disabled = true; }
-      var i = el("span", "x-gicon", icon), w = el("span");
+      var i = el("span", "x-gicon"), w = el("span"); i.innerHTML = window.SKI ? SKI(icon, "1.5em") : "";
       w.appendChild(el("b", null, name)); w.appendChild(el("small", null, sub));
       t.appendChild(i); t.appendChild(w); grid.appendChild(t);
     }
-    tile("🏎️", "Gate Run", "Steer through the right answer", "https://gaterun.civilinitiatives.org/");
-    tile("🧠", "Brainstorm Maths", "Weekly maths homework", "https://learn.civilinitiatives.org/maths.html");
-    tile("📚", "XP Reader", "Read and earn XP", "https://learn.civilinitiatives.org/reader.html");
-    tile("🧪", "Chemically Scientific", "Science quizzes", "https://learn.civilinitiatives.org/science.html");
-    tile("🛂", "Word Passport", "French, Spanish, German", "https://learn.civilinitiatives.org/languages.html");
-    tile("✖️", "Times tables", "In Brainstorm Maths", "https://maths.civilinitiatives.org/");
-    tile("🐉", "Word Dragons", "Grow dragons with English", "https://learn.civilinitiatives.org/dragons.html");
-    tile("⚔️", "Battle Stories", "Hastings, 1066", "https://learn.civilinitiatives.org/history.html");
+    tile("car", "Gate Run", "Steer through the right answer", "https://gaterun.civilinitiatives.org/");
+    tile("bulb", "Brainstorm Maths", "Weekly maths homework", "https://learn.civilinitiatives.org/maths.html");
+    tile("book", "XP Reader", "Read and earn XP", "https://learn.civilinitiatives.org/reader.html");
+    tile("flask", "Chemically Scientific", "Science quizzes", "https://learn.civilinitiatives.org/science.html");
+    tile("globe", "Word Passport", "French, Spanish, German", "https://learn.civilinitiatives.org/languages.html");
+    tile("calc", "Times tables", "In Brainstorm Maths", "https://maths.civilinitiatives.org/");
+    tile("fire", "Word Dragons", "Grow dragons with English", "https://learn.civilinitiatives.org/dragons.html");
+    tile("shield", "Battle Stories", "Hastings, 1066", "https://learn.civilinitiatives.org/history.html");
     if (gameLevel === "learning") {
-      tile("🧭", "Map Quest", "Capitals, maps, the compass", "https://learn.civilinitiatives.org/geo.html");
+      tile("map", "Map Quest", "Capitals, maps, the compass", "https://learn.civilinitiatives.org/geo.html");
     } else {
-      tile("🐍", "Snake", "Eat the apples", function(){ openGame("snake"); });
-      tile("🧱", "Brick Breaker", "Clear every brick", function(){ openGame("breakout"); });
-      tile("🧋", "Bubble Tea", "Make what they order", function(){ openGame("boba"); });
-      tile("🎨", "All doodles", "14 little games", DOODLES);
-      tile("🕹️", "Arcade", "Just for fun - 8 games", "https://arcade.civilinitiatives.org/");
+      tile("wave", "Snake", "Eat the apples", function(){ openGame("snake"); });
+      tile("box", "Brick Breaker", "Clear every brick", function(){ openGame("breakout"); });
+      tile("cup", "Bubble Tea", "Make what they order", function(){ openGame("boba"); });
+      tile("palette", "All doodles", "14 little games", DOODLES);
+      tile("joystick", "Arcade", "Just for fun - 8 games", "https://arcade.civilinitiatives.org/");
       /* The six Scratch-made games sit behind one button, rather than
          filling the panel with tiles. */
-      tile("🧩", "Scratch games", "Six games made in Scratch", "https://play.civilinitiatives.org/#scratch");
+      tile("puzzle", "Scratch games", "Six games made in Scratch", "https://play.civilinitiatives.org/#scratch");
     }
     p.appendChild(grid);
     var all = el("a", null, "All games \u2192"); all.href = "https://play.civilinitiatives.org/"; all.style.cssText = "display:inline-block;margin-top:10px;font-weight:600";
