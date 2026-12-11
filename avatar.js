@@ -176,11 +176,11 @@
     "z-index:0;transform:perspective(calc(var(--s) * 4)) rotateZ(var(--tilt)) rotateX(72deg)}" +
     ".hla-orbit.front{z-index:2;clip-path:inset(50% -20% -20% -20%)}" +
     ".hla-orbit b{position:absolute;inset:0;animation:hlaorb 3.4s linear infinite}@keyframes hlaorb{to{transform:rotate(1turn)}}" +
-    ".hla-orbit i{position:absolute;left:50%;top:0;width:18%;height:18%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#FDFCF9,var(--oc) 50%,rgba(0,0,0,.6))}" +
+    ".hla-orbit i{position:absolute;left:50%;top:0;width:18%;height:18%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#FBFBFB,var(--oc) 50%,rgba(0,0,0,.6))}" +
     ".hla-k-holo{animation:hlaholo 5s ease-in-out infinite}.hla-k-holo .hla-ring{box-shadow:0 0 calc(var(--s) * .14) var(--oc)}" +
     "@keyframes hlaholo{0%,100%{transform:perspective(calc(var(--s) * 3)) rotateY(-24deg) rotateX(6deg)}50%{transform:perspective(calc(var(--s) * 3)) rotateY(24deg) rotateX(-6deg)}}" +
     "@media (prefers-reduced-motion:reduce){.hla-spin,.hla-planet,.hla-scan,.hla-orbit b,.hla-k-holo{animation:none}}" +
-    ".hla-disc{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;color:#FDFCF9}" +
+    ".hla-disc{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;color:#FBFBFB}" +
     ".hla-init{font-weight:800;font-size:calc(var(--s) * .44);line-height:1;font-family:var(--font-display,system-ui);text-shadow:0 1px 2px rgba(0,0,0,.25)}" +
     ".hla-disc .hla-emo{width:62%;height:62%}" +
     ".hla-char{width:100%;height:100%;display:block}" +
@@ -191,8 +191,8 @@
     ".hla-emo-t{font-size:calc(var(--s) * .45);line-height:1}" +
     ".hla-nm.grad{background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}" +
     "#hlaDeco{position:fixed;inset:0;z-index:-1;pointer-events:none}" +
-    ".hla-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.68rem;font-weight:800;line-height:1.5;color:#FDFCF9;" +
-    "white-space:nowrap;vertical-align:middle;text-shadow:0 1px 1px rgba(0,0,0,.25);-webkit-text-fill-color:#FDFCF9;letter-spacing:.01em}";
+    ".hla-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.68rem;font-weight:800;line-height:1.5;color:#FBFBFB;" +
+    "white-space:nowrap;vertical-align:middle;text-shadow:0 1px 1px rgba(0,0,0,.25);-webkit-text-fill-color:#FBFBFB;letter-spacing:.01em}";
   document.head.appendChild(css);
 
   window.HEHAvatar = {

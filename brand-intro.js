@@ -6,10 +6,10 @@
   "use strict";
   var PAL = ["#3C4DBB", "#C7412C", "#DE8F19", "#2B7E65", "#B86FB1"];
   var SCENES = {
-    home:     { bg: "#FDFCF9", dark: "#0F1224", ink: "#1E2655", word: "CHAUSIMA", sub: "ONE ACCOUNT FOR EVERYTHING" },
-    site:     { bg: "#FDFBF8", dark: "#173029", ink: "#2E3984", word: "CHAUSIMA", sub: "BUILT BY HWL SYSTEMS" },
-    chausima: { bg: "#FDFCF9", dark: "#121527", ink: "#C7412C", word: "CHAUSIMA", sub: "MAIL" },
-    hwl:      { bg: "#FDFCF9", dark: "#111429", ink: "#3C4DBB", word: "HWL", sub: "HOMEWORK LAUNCHPAD" }
+    home:     { bg: "#FBFBFB", dark: "#0F1224", ink: "#1E2655", word: "CHAUSIMA", sub: "ONE ACCOUNT FOR EVERYTHING" },
+    site:     { bg: "#FAFAFB", dark: "#173029", ink: "#2E3984", word: "CHAUSIMA", sub: "BUILT BY HWL SYSTEMS" },
+    chausima: { bg: "#FBFBFB", dark: "#121527", ink: "#C7412C", word: "CHAUSIMA", sub: "MAIL" },
+    hwl:      { bg: "#FBFBFB", dark: "#111429", ink: "#3C4DBB", word: "HWL", sub: "HOMEWORK LAUNCHPAD" }
   };
   var JOBS = ["layout", "type", "colour", "logo", "search", "safety", "icons", "grid", "links", "words", "spacing", "motion", "buttons", "checks"];
 
@@ -63,7 +63,7 @@
     (function () {
       var o = document.createElement("canvas"), fs = Math.min(W * (sc.word.length > 4 ? 0.16 : 0.3), H * 0.32, 220);
       o.width = W; o.height = H; var g = o.getContext("2d");
-      g.fillStyle = "#000"; g.font = "800 " + fs + "px 'Bricolage Grotesque','Atkinson Hyperlegible',system-ui,sans-serif";
+      g.fillStyle = "#000"; g.font = "800 " + fs + "px 'Bricolage Grotesque',Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans Devanagari,Noto Sans Gujarati,system-ui,sans-serif";
       g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(sc.word, W / 2, H * 0.44);
       var step = Math.max(4, Math.round(fs / 26)), d = g.getImageData(0, 0, W, H).data;
       for (var y = 0; y < H; y += step) for (var x = 0; x < W; x += step) if (d[(y * W + x) * 4 + 3] > 128) pts.push([x, y]);
@@ -122,7 +122,7 @@
             ctx.lineWidth = 2; ctx.strokeStyle = b.col; ctx.globalAlpha = fadeBoxes * fl; roundRect(b.x, b.y, b.w, b.h, 10); ctx.stroke(); ctx.globalAlpha = fadeBoxes;
             if (b.title) {   // the title box gets the name, letter by letter
               var n = Math.ceil(sc.word.length * fl), fs = Math.min(b.h * 0.62, b.w / (sc.word.length * 0.62));
-              ctx.fillStyle = INK; ctx.font = "800 " + fs + "px 'Bricolage Grotesque','Atkinson Hyperlegible',system-ui,sans-serif";
+              ctx.fillStyle = INK; ctx.font = "800 " + fs + "px 'Bricolage Grotesque',Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans Devanagari,Noto Sans Gujarati,system-ui,sans-serif";
               ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(sc.word.slice(0, n), b.x + b.w / 2, b.y + b.h / 2); ctx.textAlign = "left";
             }
           }
@@ -139,7 +139,7 @@
         });
         var sa = ease((t - T_SWARM - 0.7) / 0.4);
         if (sa > 0) {
-          ctx.globalAlpha = sa; ctx.fillStyle = INK; ctx.font = "700 " + Math.max(12, Math.min(18, W / 40)) + "px 'Atkinson Hyperlegible',system-ui,sans-serif";
+          ctx.globalAlpha = sa; ctx.fillStyle = INK; ctx.font = "700 " + Math.max(12, Math.min(18, W / 40)) + "px Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans Devanagari,Noto Sans Gujarati,system-ui,sans-serif";
           ctx.textAlign = "center"; ctx.fillText(sc.sub, W / 2, H * 0.44 + Math.min(W * 0.11, 150)); ctx.textAlign = "left"; ctx.globalAlpha = 1;
         }
       }

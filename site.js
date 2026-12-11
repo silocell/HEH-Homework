@@ -65,12 +65,12 @@
   var SMOOTH_CSS =
     "html.smooth body::before{animation:none!important}" +
     "html.smooth .card,html.smooth .panel,html.smooth .tile,html.smooth .gate-card,html.smooth .stat,html.smooth .modal,html.smooth .sheet,html.smooth .menu,html.smooth .popover,html.smooth .dialog,html.smooth dialog{" +
-      "background:color-mix(in srgb,var(--card,#FDFCF9) 88%,transparent)!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}" +
+      "background:color-mix(in srgb,var(--card,#FBFBFB) 88%,transparent)!important;-webkit-backdrop-filter:blur(8px)!important;backdrop-filter:blur(8px)!important}" +
     "html.smooth .top{-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important}" +
     "html.smooth .abtn.quiet,html.smooth .abtn.ghost,html.smooth .btn.ghost,html.smooth .btn.quiet,html.smooth .ghost-btn{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}";
   var LITE_MORE =
     "html.lite body::before{display:none!important}" +
-    "html.lite .card,html.lite .panel,html.lite .tile,html.lite .stat,html.lite .modal,html.lite .sheet,html.lite .menu,html.lite dialog{background:var(--card,#FDFCF9)!important}" +
+    "html.lite .card,html.lite .panel,html.lite .tile,html.lite .stat,html.lite .modal,html.lite .sheet,html.lite .menu,html.lite dialog{background:var(--card,#FBFBFB)!important}" +
     "html.lite .top{background:var(--bar,#151932)!important}" +
     /* parts of a long page further down aren't drawn until you scroll near them */
     "html.lite .panel,html.lite .sec,html.lite .acct{content-visibility:auto;contain-intrinsic-size:auto 360px}";
@@ -155,7 +155,7 @@
      that fill the screen keep their own look. */
   var NB_SKIP = /^(gaterun)\./i.test(location.hostname);
   var NB_CSS =
-    ":root.nb{--nb-paper:#FDFBF8;--nb-grid:#D9DCF1;--nb-grid2:#BFC4E8;--nb-margin:#DB614E;--nb-ink:#2E3984;--nb-card:#FDFCF9;--nb-line:#C9CDE8;--nb-text:#282138;--nb-soft:#5B4B80;--nb-hl:#EDB35C}" +
+    ":root.nb{--nb-paper:#FAFAFB;--nb-grid:#D9DCF1;--nb-grid2:#BFC4E8;--nb-margin:#DB614E;--nb-ink:#2E3984;--nb-card:#FBFBFB;--nb-line:#C9CDE8;--nb-text:#282138;--nb-soft:#5B4B80;--nb-hl:#EDB35C}" +
     ":root.nb[data-theme=dark]{--nb-paper:#173029;--nb-grid:rgba(255,255,255,.05);--nb-grid2:rgba(255,255,255,.09);--nb-margin:#E79083;--nb-ink:#F7EEE0;--nb-card:#1B372F;--nb-line:rgba(255,255,255,.16);--nb-text:#F5EAD9;--nb-soft:#CBB693;--nb-hl:#EBA947}" +
     "@media (prefers-color-scheme:dark){:root.nb:not([data-theme=light]){--nb-paper:#173029;--nb-grid:rgba(255,255,255,.05);--nb-grid2:rgba(255,255,255,.09);--nb-margin:#E79083;--nb-ink:#F7EEE0;--nb-card:#1B372F;--nb-line:rgba(255,255,255,.16);--nb-text:#F5EAD9;--nb-soft:#CBB693;--nb-hl:#EBA947}}" +
     /* the sites' own colour names, pointed at the notebook (the #nb keeps these ahead of each page's own) */
@@ -289,8 +289,8 @@
       "#hehClosed{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:16px;" +
         "background:#101329;color:#DFE1F3;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}" +
       "#hehClosed>div{max-width:440px;background:#1B203E;border:1px solid #2B325D;border-radius:20px;padding:28px 24px;text-align:center}" +
-      "#hehClosed h1{margin:0 0 8px;font-size:1.5rem;color:#FDFCF9}#hehClosed p{margin:0 0 18px;color:#C7CBE5}" +
-      "#hehClosed a{display:inline-block;background:#7C88D8;color:#FDFCF9;border-radius:12px;padding:10px 16px;text-decoration:none;font-weight:600}" +
+      "#hehClosed h1{margin:0 0 8px;font-size:1.5rem;color:#FBFBFB}#hehClosed p{margin:0 0 18px;color:#C7CBE5}" +
+      "#hehClosed a{display:inline-block;background:#7C88D8;color:#FBFBFB;border-radius:12px;padding:10px 16px;text-decoration:none;font-weight:600}" +
       "#hehClosed a[hidden]{display:none}html.heh-closed body{overflow:hidden!important}" +
       "#hehClosed[data-kind=lock]>div{border-color:#B13724;box-shadow:0 0 0 4px rgba(185,28,28,.18)}" +
       "#hehClosed .heh-spin{width:44px;height:44px;margin:0 auto 14px;border-radius:50%;border:4px solid #2B325D;border-top-color:#97A1E2;animation:hehSpin 1s linear infinite}" +
@@ -382,9 +382,9 @@
       if (ls("hl.suitebar.off") === String(new Date().toDateString())) return;
       addStyle(
         "#hehSuiteBar{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;display:flex;gap:10px;align-items:center;flex-wrap:wrap;" +
-          "max-width:640px;margin:0 auto;padding:12px 14px;border-radius:16px;background:#1B203E;color:#FAF6EF;border:1px solid #394277;" +
+          "max-width:640px;margin:0 auto;padding:12px 14px;border-radius:16px;background:#1B203E;color:#F4F4F5;border:1px solid #394277;" +
           "font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.35)}" +
-        "#hehSuiteBar span{flex:1;min-width:200px}#hehSuiteBar a{background:#7C88D8;color:#FDFCF9;border-radius:10px;padding:7px 12px;text-decoration:none;font-weight:600}" +
+        "#hehSuiteBar span{flex:1;min-width:200px}#hehSuiteBar a{background:#7C88D8;color:#FBFBFB;border-radius:10px;padding:7px 12px;text-decoration:none;font-weight:600}" +
         "#hehSuiteBar button{border:0;background:transparent;color:#878FC5;font-size:1.2rem;cursor:pointer;padding:2px 6px}");
       var bar = document.createElement("div"); bar.id = "hehSuiteBar"; bar.setAttribute("role", "status");
       bar.innerHTML = "<span><b>You're on the school network, where the Suite is blocked.</b> Write, Grid, Present and the other Suite apps won't open in the browser here. Install the Launchpad app instead.</span>" +
@@ -474,7 +474,7 @@
       "padding:12px 14px;border-radius:18px;font:600 14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 10px 34px rgba(0,0,0,.28);" +
       "backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);background:rgba(255,236,200,.92);color:#352206;border:1px solid rgba(255,160,0,.6)}" +
       "#hehBankBar.red{background:rgba(255,226,226,.94);color:#4E150C;border-color:rgba(230,60,60,.7)}" +
-      "#hehBankBar span{flex:1;min-width:200px}#hehBankBar a{background:#5F6ECC;color:#FDFCF9;border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:700;white-space:nowrap}" +
+      "#hehBankBar span{flex:1;min-width:200px}#hehBankBar a{background:#5F6ECC;color:#FBFBFB;border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:700;white-space:nowrap}" +
       "#hehBankBar button{border:0;background:transparent;color:inherit;opacity:.7;font-size:1.2rem;cursor:pointer;padding:2px 6px}";
     document.head.appendChild(st);
     var bar = document.createElement("div"); bar.id = "hehBankBar"; bar.className = red ? "red" : ""; bar.setAttribute("role", "alert");

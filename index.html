@@ -47,7 +47,7 @@ html.hwl-closed #hwlClosed{display:flex;min-height:100vh;align-items:center;just
 <meta name="description" content="The Homework Launchpad by HWL Systems: homework tools, an Office-style Suite, Launchpad AI and HWL Learning for secondary-school pupils.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 /* ============================================================
    LAYOUT: a squared-exercise-book sheet. Faint grid ground,
@@ -55,58 +55,58 @@ html.hwl-closed #hwlClosed{display:flex;min-height:100vh;align-items:center;just
    stuck-in worksheets. Everything derives from the tokens below.
    ============================================================ */
 :root{
-  --paper:#F7F1E6;
-  --card:#FFFCF6;
-  --ink:#1F1A2E;
-  --ink-soft:#655F70;
-  --ink-faint:#8E8796;
-  --rule:#E3D8C5;
-  --grid:rgba(31,26,46,.04);
-  --accent:#33408F;        /* biro blue */
-  --chip:#FFFCF6;          /* tile behind each logo */
-  --accent-soft:#DCE0F3;
+  --paper:#F5F5F7;
+  --card:#FFFFFF;
+  --ink:#111113;
+  --ink-soft:#6E6E73;
+  --ink-faint:#8E8E93;
+  --rule:#E3E3E8;
+  --grid:rgba(0,0,0,.04);
+  --accent:#3554D1;        /* biro blue */
+  --chip:#FFFFFF;          /* tile behind each logo */
+  --accent-soft:#E7ECFC;
   --on-accent:#fff;        /* text on an accent-coloured button */
-  --margin:#C2412D;        /* the red margin line */
-  --good:#2B7A64;
-  --shadow:0 1px 0 rgba(31,26,46,.04),0 10px 28px -14px rgba(31,26,46,.22);
+  --margin:#6E6E73;        /* quiet labels */
+  --good:#16916B;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
   --radius:14px;
-  --font-display:"Fraunces",Georgia,serif;
-  --font-body:"Atkinson Hyperlegible",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-display:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans Devanagari,Noto Sans Gujarati,system-ui,sans-serif;
+  --font-body:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,system-ui,sans-serif;
   --font-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --paper:#15121D;
-    --card:#1E1A29;
-    --ink:#F6F0E5;
-    --ink-soft:#ACA4B8;
-    --ink-faint:#857E93;
-    --rule:#332D44;
+    --paper:#0C0C0E;
+    --card:#17171A;
+    --ink:#F5F5F7;
+    --ink-soft:#A1A1A8;
+    --ink-faint:#7C7C84;
+    --rule:#2C2C31;
     --grid:rgba(246,240,229,.035);
-    --accent:#A9B3EA;
+    --accent:#9DB1FF;
     --chip:#F3ECDF;
-    --accent-soft:#262C4D;
-    --on-accent:#15121D;
-    --margin:#F08A73;
+    --accent-soft:#1C2547;
+    --on-accent:#0C0C0E;
+    --margin:#A1A1A8;
     --good:#5FBF9F;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#15121D;
-  --card:#1E1A29;
-  --ink:#F6F0E5;
-  --ink-soft:#ACA4B8;
-  --ink-faint:#857E93;
-  --rule:#332D44;
+  --paper:#0C0C0E;
+  --card:#17171A;
+  --ink:#F5F5F7;
+  --ink-soft:#A1A1A8;
+  --ink-faint:#7C7C84;
+  --rule:#2C2C31;
   --grid:rgba(246,240,229,.035);
-  --accent:#A9B3EA;
+  --accent:#9DB1FF;
   --chip:#F3ECDF;
-  --accent-soft:#262C4D;
-  --on-accent:#15121D;
-  --margin:#F08A73;
+  --accent-soft:#1C2547;
+  --on-accent:#0C0C0E;
+  --margin:#A1A1A8;
   --good:#5FBF9F;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
   color-scheme:dark;
@@ -117,28 +117,28 @@ html.hwl-closed #hwlClosed{display:flex;min-height:100vh;align-items:center;just
    A colour sits on top of light or dark rather than replacing it,
    so every colour works in both and nothing has to be designed
    twice. Blue is the default and needs no rule of its own. */
-:root[data-accent="green"]{--accent:#2B7A64;--accent-soft:#D7EBE3}
-:root[data-accent="purple"]{--accent:#7A3D73;--accent-soft:#EEDCEB}
-:root[data-accent="orange"]{--accent:#A8571F;--accent-soft:#FBEBCD}
+:root[data-accent="green"]{--accent:#16916B;--accent-soft:#E2F5EE}
+:root[data-accent="purple"]{--accent:#8B3F9E;--accent-soft:#F4E8F7}
+:root[data-accent="orange"]{--accent:#A8571F;--accent-soft:#FEF3DF}
 :root[data-accent="pink"]{--accent:#A8405F;--accent-soft:#F6DCE3}
 :root[data-accent="teal"]{--accent:#2F7F86;--accent-soft:#D6ECEE}
 
 /* The same colours lifted for a dark background. */
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"])[data-accent="green"]{--accent:#5FBF9F;--accent-soft:#1D3330}
-  :root:not([data-theme="light"])[data-accent="purple"]{--accent:#D49BCB;--accent-soft:#33213A}
-  :root:not([data-theme="light"])[data-accent="orange"]{--accent:#E9A23B;--accent-soft:#3A2E1A}
+  :root:not([data-theme="light"])[data-accent="green"]{--accent:#5FBF9F;--accent-soft:#14302A}
+  :root:not([data-theme="light"])[data-accent="purple"]{--accent:#D49BCB;--accent-soft:#2E1E35}
+  :root:not([data-theme="light"])[data-accent="orange"]{--accent:#E9A23B;--accent-soft:#3A2E17}
   :root:not([data-theme="light"])[data-accent="pink"]{--accent:#EE9AB3;--accent-soft:#3A1F2A}
   :root:not([data-theme="light"])[data-accent="teal"]{--accent:#73C2C8;--accent-soft:#173236}
 }
-:root[data-theme="dark"][data-accent="green"]{--accent:#5FBF9F;--accent-soft:#1D3330}
-:root[data-theme="dark"][data-accent="purple"]{--accent:#D49BCB;--accent-soft:#33213A}
-:root[data-theme="dark"][data-accent="orange"]{--accent:#E9A23B;--accent-soft:#3A2E1A}
+:root[data-theme="dark"][data-accent="green"]{--accent:#5FBF9F;--accent-soft:#14302A}
+:root[data-theme="dark"][data-accent="purple"]{--accent:#D49BCB;--accent-soft:#2E1E35}
+:root[data-theme="dark"][data-accent="orange"]{--accent:#E9A23B;--accent-soft:#3A2E17}
 :root[data-theme="dark"][data-accent="pink"]{--accent:#EE9AB3;--accent-soft:#3A1F2A}
 :root[data-theme="dark"][data-accent="teal"]{--accent:#73C2C8;--accent-soft:#173236}
 
 /* ---------- EASIER-TO-READ TEXT ----------
-   Atkinson Hyperlegible was drawn by the Braille Institute specifically
+   Inter was drawn by the Braille Institute specifically
    so that letters which usually blur into one another — I l 1, O 0, b d —
    stay apart. It replaces every font at once rather than only the body,
    because headings and the word of the day are text too. The stylesheet
@@ -146,9 +146,9 @@ html.hwl-closed #hwlClosed{display:flex;min-height:100vh;align-items:center;just
    it. A slightly taller line and looser letters come with it; those help
    as much as the shapes do. */
 :root[data-font="plain"]{
-  --font-display:"Atkinson Hyperlegible","Public Sans",system-ui,sans-serif;
-  --font-body:"Atkinson Hyperlegible",-apple-system,"Segoe UI",sans-serif;
-  --font-mono:"Atkinson Hyperlegible",ui-monospace,monospace;
+  --font-display:Inter,"Public Sans",system-ui,sans-serif;
+  --font-body:Inter,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:Inter,ui-monospace,monospace;
 }
 :root[data-font="plain"] body{
   line-height:1.65;
@@ -1417,21 +1417,21 @@ body.gsc-overflow-hidden{overflow:auto!important}
    Warm paper and ink like chausima.com, SK the rabbit saying hello, one clear button,
    and Quick sign-in on its own card. */
 .gate{
-  --nb-paper:#F7F1E6;--nb-grid:transparent;--nb-grid2:#E3D8C5;--nb-margin:#C2412D;--nb-ink:#1F1A2E;--nb-accent:#33408F;
-  --nb-text:#2E2A3A;--nb-soft:#655F70;--nb-card:#FFFCF6;--nb-line:#E3D8C5;--nb-hl:#FBEBCD;
-  --nb-hand:"Fraunces",Georgia,serif;--nb-m:0px;
+  --nb-paper:#F5F5F7;--nb-grid:transparent;--nb-grid2:#E3E3E8;--nb-margin:#E0432E;--nb-ink:#111113;--nb-accent:#3554D1;
+  --nb-text:#1D1D1F;--nb-soft:#6E6E73;--nb-card:#FFFFFF;--nb-line:#E3E3E8;--nb-hl:#FEF3DF;
+  --nb-hand:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans Devanagari,Noto Sans Gujarati,system-ui,sans-serif;--nb-m:0px;
   position:relative;padding:48px 28px;color:var(--nb-text);
   background-color:var(--nb-paper);
   background-image:radial-gradient(900px 520px at 88% -10%,color-mix(in srgb,var(--nb-accent) 12%,transparent),transparent 70%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .18 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    none;
 }
 .gate::before{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gate{
-  --nb-paper:#15121D;--nb-grid2:#332D44;--nb-margin:#F08A73;--nb-ink:#F6F0E5;--nb-accent:#A9B3EA;
-  --nb-text:#E7E0D4;--nb-soft:#ACA4B8;--nb-card:#1E1A29;--nb-line:#332D44;--nb-hl:#3A2E1A}}
+  --nb-paper:#0C0C0E;--nb-grid2:#2C2C31;--nb-margin:#FF8A75;--nb-ink:#F5F5F7;--nb-accent:#9DB1FF;
+  --nb-text:#E5E5EA;--nb-soft:#A1A1A8;--nb-card:#17171A;--nb-line:#2C2C31;--nb-hl:#3A2E17}}
 :root[data-theme="dark"] .gate{
-  --nb-paper:#15121D;--nb-grid2:#332D44;--nb-margin:#F08A73;--nb-ink:#F6F0E5;--nb-accent:#A9B3EA;
-  --nb-text:#E7E0D4;--nb-soft:#ACA4B8;--nb-card:#1E1A29;--nb-line:#332D44;--nb-hl:#3A2E1A}
+  --nb-paper:#0C0C0E;--nb-grid2:#2C2C31;--nb-margin:#FF8A75;--nb-ink:#F5F5F7;--nb-accent:#9DB1FF;
+  --nb-text:#E5E5EA;--nb-soft:#A1A1A8;--nb-card:#17171A;--nb-line:#2C2C31;--nb-hl:#3A2E17}
 .gate > .gate-card{margin:auto!important;max-width:440px;text-align:center}
 .gate-book{margin:auto;width:100%;max-width:960px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px 56px;align-items:center}
 .gate .gate-card{max-width:none;margin:0;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0}
@@ -1460,8 +1460,8 @@ body.gsc-overflow-hidden{overflow:auto!important}
 .gate .about a{color:var(--nb-accent)}
 /* quick sign-in: its own card, with the five colours along the top */
 .quick{position:relative;background:var(--nb-card);border:1px solid var(--nb-line);border-radius:24px;padding:30px 26px 20px;margin-top:0;overflow:hidden;
-  box-shadow:0 1px 0 rgba(31,26,46,.04),0 18px 40px -20px rgba(31,26,46,.35)}
-.quick::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#C2412D 0 20%,#E39B2D 20% 40%,#2B7A64 40% 60%,#33408F 60% 80%,#7A3D73 80%)}
+  box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -20px rgba(0,0,0,.35)}
+.quick::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#E0432E 0 20%,#F2A33A 20% 40%,#16916B 40% 60%,#3554D1 60% 80%,#8B3F9E 80%)}
 .quick .gate-hand{margin-bottom:6px}
 .quick h2{font-family:var(--font-display);font-weight:600;color:var(--nb-ink);font-size:1.75rem;letter-spacing:-.02em;margin:0 0 6px}
 .q-sub{color:var(--nb-soft);font-size:.95rem;margin:0 0 18px;line-height:1.5}
@@ -1476,7 +1476,7 @@ body.gsc-overflow-hidden{overflow:auto!important}
 .q-steps li{margin:3px 0}
 .q-time{font-size:.84rem;color:var(--nb-soft);margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .q-time .linkish{color:var(--nb-accent);font-size:.84rem}
-.q-done{font-family:var(--font-display);font-style:italic;color:var(--jade,#2B7A64);font-size:1.4rem}
+.q-done{font-family:var(--font-display);font-style:italic;color:var(--jade,#16916B);font-size:1.4rem}
 @media (max-width:760px){
   .gate{padding:28px 18px 32px}
   .gate-book{grid-template-columns:1fr;gap:8px}
@@ -1569,8 +1569,8 @@ body.gsc-overflow-hidden{overflow:auto!important}
 <style>
 /* the one sign-in button: off to auth.chausima.com and back here signed in */
 #gate .btn.hwl{ display:flex; align-items:center; justify-content:center; gap:10px; text-decoration:none;
-  background:#C2412D; color:#fff; border-color:#C2412D; font-weight:700; }
-#gate .btn.hwl:hover{ background:#9E3121; }
+  background:#E0432E; color:#fff; border-color:#E0432E; font-weight:700; }
+#gate .btn.hwl:hover{ background:#B8321F; }
 #gate .btn.hwl svg{ width:20px; height:20px; }
 /* glass.css paints every .gate-card solid on touch screens and with less transparency; the sign-in column is meant
    to sit straight on the page (only the Quick sign-in card is a card), so it showed as a dark box on iPads */
@@ -1580,7 +1580,8 @@ html body #gate .gate-card{ background:transparent!important; border:0!important
 </style>
 <link rel="stylesheet" href="polish.css?b=20261102091427">
 <link rel="stylesheet" href="redesign.css?v=1">
-<link rel="stylesheet" href="lp-boost.css?v=1">
+<link rel="stylesheet" href="lp-boost.css?v=2">
+<link rel="stylesheet" href="clean.css?v=1">
 <link rel="stylesheet" href="https://civilinitiatives.org/glass.css?b=20261114a">
 </head>
 <body>
@@ -1603,36 +1604,36 @@ html body #gate .gate-card{ background:transparent!important; border:0!important
   <div class="gate-card">
     <svg class="gate-sk" viewBox="0 0 240 240" aria-hidden="true">
   <!-- ground shadow -->
-  <ellipse cx="120" cy="222" rx="62" ry="7" fill="#1F1A2E" opacity=".12"/>
+  <ellipse cx="120" cy="222" rx="62" ry="7" fill="#111113" opacity=".12"/>
   <!-- ears: left upright, right folded -->
-  <path d="M86 92 C70 58 68 22 82 12 C96 4 108 40 106 88 Z" fill="#1F1A2E"/>
+  <path d="M86 92 C70 58 68 22 82 12 C96 4 108 40 106 88 Z" fill="#111113"/>
   <path d="M88 84 C79 58 78 32 85 25 C92 21 99 46 99 82 Z" fill="#E9806C"/>
-  <path d="M136 88 C138 54 150 26 166 26 C182 27 176 52 158 66 C152 71 148 80 148 92 Z" fill="#1F1A2E"/>
+  <path d="M136 88 C138 54 150 26 166 26 C182 27 176 52 158 66 C152 71 148 80 148 92 Z" fill="#111113"/>
   <path d="M142 82 C145 58 154 38 164 37 C172 38 167 52 156 61 C151 65 147 72 147 82 Z" fill="#E9806C"/>
   <!-- body -->
-  <path d="M120 78 C82 78 60 110 58 152 C56 194 82 214 120 214 C158 214 184 194 182 152 C180 110 158 78 120 78 Z" fill="#1F1A2E"/>
+  <path d="M120 78 C82 78 60 110 58 152 C56 194 82 214 120 214 C158 214 184 194 182 152 C180 110 158 78 120 78 Z" fill="#111113"/>
   <!-- belly -->
-  <path d="M120 128 C94 128 80 150 80 174 C80 198 98 210 120 210 C142 210 160 198 160 174 C160 150 146 128 120 128 Z" fill="#F7F1E6"/>
+  <path d="M120 128 C94 128 80 150 80 174 C80 198 98 210 120 210 C142 210 160 198 160 174 C160 150 146 128 120 128 Z" fill="#F5F5F7"/>
   <!-- face patch -->
-  <path d="M120 92 C96 92 82 106 82 122 C82 140 98 150 120 150 C142 150 158 140 158 122 C158 106 144 92 120 92 Z" fill="#F7F1E6"/>
+  <path d="M120 92 C96 92 82 106 82 122 C82 140 98 150 120 150 C142 150 158 140 158 122 C158 106 144 92 120 92 Z" fill="#F5F5F7"/>
   <!-- eyes -->
-  <ellipse cx="104" cy="117" rx="7.5" ry="9.5" fill="#1F1A2E"/><ellipse cx="136" cy="117" rx="7.5" ry="9.5" fill="#1F1A2E"/>
+  <ellipse cx="104" cy="117" rx="7.5" ry="9.5" fill="#111113"/><ellipse cx="136" cy="117" rx="7.5" ry="9.5" fill="#111113"/>
   <circle cx="106.5" cy="113.5" r="2.6" fill="#fff"/><circle cx="138.5" cy="113.5" r="2.6" fill="#fff"/>
   <!-- cheeks -->
   <ellipse cx="92" cy="133" rx="7" ry="4.5" fill="#E9806C" opacity=".55"/><ellipse cx="148" cy="133" rx="7" ry="4.5" fill="#E9806C" opacity=".55"/>
   <!-- nose + mouth -->
-  <path d="M114 128 h12 c0 4.5 -3 7 -6 7 s-6 -2.5 -6 -7z" fill="#E39B2D"/>
-  <path d="M120 135 v4 M120 139 c-3 4 -8 4 -10 0 M120 139 c3 4 8 4 10 0" fill="none" stroke="#1F1A2E" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M114 128 h12 c0 4.5 -3 7 -6 7 s-6 -2.5 -6 -7z" fill="#F2A33A"/>
+  <path d="M120 135 v4 M120 139 c-3 4 -8 4 -10 0 M120 139 c3 4 8 4 10 0" fill="none" stroke="#111113" stroke-width="2.6" stroke-linecap="round"/>
   <!-- scarf -->
-  <path d="M78 150 C100 160 140 160 162 150 L164 162 C140 173 100 173 76 162 Z" fill="#C2412D"/>
-  <path d="M138 160 L146 192 L133 194 L129 164 Z" fill="#C2412D"/>
-  <path d="M135 173 L142 172 M137.5 183 L144.5 182" stroke="#E39B2D" stroke-width="3" stroke-linecap="round"/>
+  <path d="M78 150 C100 160 140 160 162 150 L164 162 C140 173 100 173 76 162 Z" fill="#E0432E"/>
+  <path d="M138 160 L146 192 L133 194 L129 164 Z" fill="#E0432E"/>
+  <path d="M135 173 L142 172 M137.5 183 L144.5 182" stroke="#F2A33A" stroke-width="3" stroke-linecap="round"/>
   <!-- paws -->
-  <ellipse cx="88" cy="180" rx="10" ry="13" fill="#1F1A2E" transform="rotate(28 88 180)"/>
-  <ellipse cx="152" cy="180" rx="10" ry="13" fill="#1F1A2E" transform="rotate(-28 152 180)"/>
+  <ellipse cx="88" cy="180" rx="10" ry="13" fill="#111113" transform="rotate(28 88 180)"/>
+  <ellipse cx="152" cy="180" rx="10" ry="13" fill="#111113" transform="rotate(-28 152 180)"/>
   <!-- feet -->
-  <ellipse cx="96" cy="216" rx="20" ry="9" fill="#E39B2D"/>
-  <ellipse cx="144" cy="216" rx="20" ry="9" fill="#E39B2D"/>
+  <ellipse cx="96" cy="216" rx="20" ry="9" fill="#F2A33A"/>
+  <ellipse cx="144" cy="216" rx="20" ry="9" fill="#F2A33A"/>
 </svg>
 
     <p class="gate-hand">For Hatch End High pupils</p>
@@ -1778,16 +1779,16 @@ html body #gate .gate-card{ background:transparent!important; border:0!important
   </div>
 
   <div class="topbar">
-    <div class="brand"><svg class="sk" viewBox="0 0 64 64" aria-hidden="true">  <rect width="64" height="64" rx="16" fill="#33408F"/>
-  <path d="M22.5 30 C18 20 17.5 9 21.5 6.5 C25.5 4.5 28.5 15 28 29 Z" fill="#1F1A2E"/>
+    <div class="brand"><svg class="sk" viewBox="0 0 64 64" aria-hidden="true">  <rect width="64" height="64" rx="16" fill="#3554D1"/>
+  <path d="M22.5 30 C18 20 17.5 9 21.5 6.5 C25.5 4.5 28.5 15 28 29 Z" fill="#111113"/>
   <path d="M23.5 27 C21 20 20.8 12.5 22.8 10.6 C24.8 9.4 26.5 16.5 26.5 26.5 Z" fill="#E9806C"/>
-  <path d="M36 29 C36.6 19 40 11 44.6 11 C49.2 11.3 47.4 18.6 42.2 22.8 C40.6 24.2 39.5 26.6 39.5 30 Z" fill="#1F1A2E"/>
+  <path d="M36 29 C36.6 19 40 11 44.6 11 C49.2 11.3 47.4 18.6 42.2 22.8 C40.6 24.2 39.5 26.6 39.5 30 Z" fill="#111113"/>
   <path d="M38 27 C38.8 20 41.5 14.4 44.3 14.2 C46.6 14.5 45.2 18.5 42 21.1 C40.6 22.2 39.5 24.3 39.5 27 Z" fill="#E9806C"/>
-  <ellipse cx="32" cy="41" rx="17" ry="15" fill="#1F1A2E"/>
-  <path d="M32 31 C25 31 21 35 21 40 C21 45.5 25.6 49 32 49 C38.4 49 43 45.5 43 40 C43 35 39 31 32 31 Z" fill="#F7F1E6"/>
-  <ellipse cx="27.4" cy="38.6" rx="2.3" ry="2.9" fill="#1F1A2E"/><ellipse cx="36.6" cy="38.6" rx="2.3" ry="2.9" fill="#1F1A2E"/>
+  <ellipse cx="32" cy="41" rx="17" ry="15" fill="#111113"/>
+  <path d="M32 31 C25 31 21 35 21 40 C21 45.5 25.6 49 32 49 C38.4 49 43 45.5 43 40 C43 35 39 31 32 31 Z" fill="#F5F5F7"/>
+  <ellipse cx="27.4" cy="38.6" rx="2.3" ry="2.9" fill="#111113"/><ellipse cx="36.6" cy="38.6" rx="2.3" ry="2.9" fill="#111113"/>
   <circle cx="28.1" cy="37.6" r=".85" fill="#fff"/><circle cx="37.3" cy="37.6" r=".85" fill="#fff"/>
-  <path d="M30.2 42.2 h3.6 c0 1.4 -.9 2.1 -1.8 2.1 s-1.8 -.7 -1.8 -2.1z" fill="#E39B2D"/>
+  <path d="M30.2 42.2 h3.6 c0 1.4 -.9 2.1 -1.8 2.1 s-1.8 -.7 -1.8 -2.1z" fill="#F2A33A"/>
 </svg> Homework Launchpad</div>
     <button class="ghost-btn bar-menu" id="barMenu" type="button" aria-expanded="false" aria-controls="barActions" aria-label="Menu">Menu</button>
     <div class="topbar-actions" id="barActions">
@@ -2257,7 +2258,7 @@ try{
       : "hehlaunchpad://login#at=" + at + "&rt=" + rt;
     var box = document.createElement("div");
     box.style.cssText = "position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:rgba(10,12,30,.92);padding:24px;font-family:system-ui,sans-serif";
-    box.innerHTML = '<div style="max-width:380px;text-align:center;color:#fff"><svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true" style="display:block;margin:0 auto 8px">  <rect width="64" height="64" rx="16" fill="#33408F"/>  <path d="M22.5 30 C18 20 17.5 9 21.5 6.5 C25.5 4.5 28.5 15 28 29 Z" fill="#1F1A2E"/>  <path d="M23.5 27 C21 20 20.8 12.5 22.8 10.6 C24.8 9.4 26.5 16.5 26.5 26.5 Z" fill="#E9806C"/>  <path d="M36 29 C36.6 19 40 11 44.6 11 C49.2 11.3 47.4 18.6 42.2 22.8 C40.6 24.2 39.5 26.6 39.5 30 Z" fill="#1F1A2E"/>  <path d="M38 27 C38.8 20 41.5 14.4 44.3 14.2 C46.6 14.5 45.2 18.5 42 21.1 C40.6 22.2 39.5 24.3 39.5 27 Z" fill="#E9806C"/>  <ellipse cx="32" cy="41" rx="17" ry="15" fill="#1F1A2E"/>  <path d="M32 31 C25 31 21 35 21 40 C21 45.5 25.6 49 32 49 C38.4 49 43 45.5 43 40 C43 35 39 31 32 31 Z" fill="#F7F1E6"/>  <ellipse cx="27.4" cy="38.6" rx="2.3" ry="2.9" fill="#1F1A2E"/><ellipse cx="36.6" cy="38.6" rx="2.3" ry="2.9" fill="#1F1A2E"/>  <circle cx="28.1" cy="37.6" r=".85" fill="#fff"/><circle cx="37.3" cy="37.6" r=".85" fill="#fff"/>  <path d="M30.2 42.2 h3.6 c0 1.4 -.9 2.1 -1.8 2.1 s-1.8 -.7 -1.8 -2.1z" fill="#E39B2D"/></svg>' +
+    box.innerHTML = '<div style="max-width:380px;text-align:center;color:#fff"><svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true" style="display:block;margin:0 auto 8px">  <rect width="64" height="64" rx="16" fill="#3554D1"/>  <path d="M22.5 30 C18 20 17.5 9 21.5 6.5 C25.5 4.5 28.5 15 28 29 Z" fill="#111113"/>  <path d="M23.5 27 C21 20 20.8 12.5 22.8 10.6 C24.8 9.4 26.5 16.5 26.5 26.5 Z" fill="#E9806C"/>  <path d="M36 29 C36.6 19 40 11 44.6 11 C49.2 11.3 47.4 18.6 42.2 22.8 C40.6 24.2 39.5 26.6 39.5 30 Z" fill="#111113"/>  <path d="M38 27 C38.8 20 41.5 14.4 44.3 14.2 C46.6 14.5 45.2 18.5 42 21.1 C40.6 22.2 39.5 24.3 39.5 27 Z" fill="#E9806C"/>  <ellipse cx="32" cy="41" rx="17" ry="15" fill="#111113"/>  <path d="M32 31 C25 31 21 35 21 40 C21 45.5 25.6 49 32 49 C38.4 49 43 45.5 43 40 C43 35 39 31 32 31 Z" fill="#F5F5F7"/>  <ellipse cx="27.4" cy="38.6" rx="2.3" ry="2.9" fill="#111113"/><ellipse cx="36.6" cy="38.6" rx="2.3" ry="2.9" fill="#111113"/>  <circle cx="28.1" cy="37.6" r=".85" fill="#fff"/><circle cx="37.3" cy="37.6" r=".85" fill="#fff"/>  <path d="M30.2 42.2 h3.6 c0 1.4 -.9 2.1 -1.8 2.1 s-1.8 -.7 -1.8 -2.1z" fill="#F2A33A"/></svg>' +
       '<h2 style="margin:8px 0">You\'re signed in</h2><p style="color:#c7d2fe">Tap below to go back to the Homework Launchpad app.</p>' +
       '<a id="appBack" style="display:inline-block;margin-top:12px;padding:14px 24px;border-radius:14px;background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff;font-weight:650;text-decoration:none">Back to the app</a>' +
       '<p id="appDone" style="color:#a5b4fc;font-size:.9rem;margin-top:16px"></p></div>';
@@ -6889,7 +6890,7 @@ function loadReadableFont(){
   var link = document.createElement("link");
   link.id   = "hlFont";
   link.rel  = "stylesheet";
-  link.href = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap";
+  link.href = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap";
   document.head.appendChild(link);
 }
 

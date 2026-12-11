@@ -1,9 +1,9 @@
 /* Homework Launchpad, December 2026: the same language as chausima.com.
-   Warm paper, deep ink, five colours from the C (Launchpad leads with indigo), Fraunces headings,
-   Atkinson Hyperlegible text, drawn icons. Loaded last so it settles the older styles. */
-:root{--grid:transparent!important;--kumkum:#C2412D;--marigold:#E39B2D;--jade:#2B7A64;--indigo:#33408F;--plum:#7A3D73}
-body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .18 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")!important}
-h1,h2,h3,.panel-title{font-optical-sizing:auto}
+   Warm paper, deep ink, five colours from the C (Launchpad leads with indigo), Inter headings,
+   Inter text, drawn icons. Loaded last so it settles the older styles. */
+:root{--grid:transparent!important;--kumkum:#E0432E;--marigold:#F2A33A;--jade:#16916B;--indigo:#3554D1;--plum:#8B3F9E}
+body{background-image:none!important}
+h1,h2,h3,.panel-title{font-optical-sizing:none}
 
 /* top bar */
 #dash .topbar{background:color-mix(in srgb,var(--card) 88%,transparent)!important;border:1px solid var(--rule)!important;border-radius:999px!important;box-shadow:var(--shadow)!important}
@@ -17,7 +17,7 @@ h1,h2,h3,.panel-title{font-optical-sizing:auto}
 
 /* "New" bar */
 #dash .newbar{background:var(--card)!important;border:1px solid var(--rule)!important;border-radius:16px!important;box-shadow:var(--shadow)}
-#dash .newbar .nb-tag{background:var(--marigold)!important;color:#1F1A2E!important}
+#dash .newbar .nb-tag{background:var(--marigold)!important;color:#111113!important}
 
 /* search */
 #dash .searchbar input{border-radius:999px!important;background:var(--card)!important;border:1.5px solid var(--rule)!important;padding-left:20px!important}

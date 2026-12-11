@@ -1,0 +1,34 @@
+/* Launchpad, clean pass (Dec 2026): loaded last. One sans-serif, quiet labels, no gradients or notebook bits. */
+:root{--font-mono:var(--font-body)}
+body{background-image:none!important}
+/* labels: sentence case, not shouty spaced capitals */
+#dash .panel-title,.panel-title{font:600 1rem/1.3 var(--font-body)!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--ink)!important}
+#dash .greeting .meta{font:500 .95rem var(--font-body)!important;letter-spacing:0!important;text-transform:none!important}
+.lp-rl,#todoList .lp-group{letter-spacing:0!important;text-transform:none!important;font-size:.82rem!important}
+.todo-due,.todo-count,.day-chip,.week-strip *{font-family:var(--font-body)!important;letter-spacing:0!important;text-transform:none!important}
+/* footer card: plain ink, no purple-to-pink */
+.foot-dev{background:var(--ink)!important;color:var(--paper)!important;box-shadow:none!important}
+.foot-dev p{color:color-mix(in srgb,var(--paper) 80%,transparent)!important}
+.foot-dev a{background:var(--paper)!important;color:var(--ink)!important}
+.foot-dev::before,.foot-dev::after{display:none!important}
+/* buttons: solid, calm */
+#dash .btn,#dash .searchbar .btn{font-weight:600!important;box-shadow:none!important}
+#dash .playcard{box-shadow:none!important}
+#dash .playcard:hover{transform:none!important;border-color:var(--line2,#D2D2D7)!important}
+#dash .topbar{box-shadow:none!important}
+.gate-card,.gate-box{box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.06)!important}
+.todo-item.overdue:not(.done) .todo-due{color:var(--kumkum)!important;border-color:var(--kumkum)!important}
+/* sign-in screen */
+.gate{background-image:none!important}
+.gate .gate-card h1{font-weight:700!important;letter-spacing:-.04em!important}
+.gate .gate-card h1 i{font-style:normal!important;color:var(--nb-soft)!important;font-weight:700!important}
+.gate-hand{font:500 .95rem var(--font-body)!important;letter-spacing:0!important;text-transform:none!important;color:var(--nb-soft)!important}
+.gate .btn,.gate .btn.hwl{background:var(--nb-ink)!important;color:var(--nb-paper)!important;border:1px solid var(--nb-ink)!important;font-weight:600!important;transform:none!important}
+.gate .btn.ms,.gate .btn.google{background:var(--nb-card)!important;color:var(--nb-ink)!important;border-color:var(--nb-line)!important}
+.gate .btn:hover{opacity:.88}
+.quick{box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.05)!important;border-radius:20px!important}
+.quick::before{display:none!important}
+.quick .btn{background:var(--nb-card)!important;color:var(--nb-ink)!important;border:1px solid var(--nb-line)!important}
+.quick h2{font-weight:700!important}
+.q-done{font-style:normal!important}
+.gate .field input:focus{border-color:var(--nb-ink)!important;box-shadow:0 0 0 4px rgba(0,0,0,.06)!important}

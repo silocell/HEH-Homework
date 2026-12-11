@@ -28,7 +28,7 @@
     d.textContent = "+" + n + "p";
     d.setAttribute("role", "status");
     d.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:99999;padding:8px 14px;border-radius:999px;" +
-      "background:#2C8D70;color:#FDFCF9;font:700 15px system-ui,sans-serif;box-shadow:0 8px 24px -8px rgba(0,0,0,.5);transition:opacity .4s";
+      "background:#2C8D70;color:#FBFBFB;font:700 15px system-ui,sans-serif;box-shadow:0 8px 24px -8px rgba(0,0,0,.5);transition:opacity .4s";
     document.body.appendChild(d);
     setTimeout(function(){ d.style.opacity = "0"; }, 1600);
     setTimeout(function(){ d.remove(); }, 2100);
