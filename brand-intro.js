@@ -4,12 +4,12 @@
    Usage (same as the old intro):  BrandIntro.play("home" | "site" | "chausima" | "hwl", { onDone })            */
 (function () {
   "use strict";
-  var PAL = ["#1f4fd8", "#c8312b", "#f2b705", "#1f8a55", "#7a4fd8"];
+  var PAL = ["#3C4DBB", "#C7412C", "#DE8F19", "#2B7E65", "#B86FB1"];
   var SCENES = {
-    home:     { bg: "#ffffff", dark: "#0f1424", ink: "#17245c", word: "CHAUSIMA", sub: "ONE ACCOUNT FOR EVERYTHING" },
-    site:     { bg: "#fdfdf8", dark: "#1d2a24", ink: "#1f3a93", word: "CHAUSIMA", sub: "BUILT BY HWL SYSTEMS" },
-    chausima: { bg: "#ffffff", dark: "#151a24", ink: "#c8312b", word: "CHAUSIMA", sub: "MAIL" },
-    hwl:      { bg: "#ffffff", dark: "#10162a", ink: "#1f4fd8", word: "HWL", sub: "HOMEWORK LAUNCHPAD" }
+    home:     { bg: "#FDFCF9", dark: "#0F1224", ink: "#1E2655", word: "CHAUSIMA", sub: "ONE ACCOUNT FOR EVERYTHING" },
+    site:     { bg: "#FDFBF8", dark: "#173029", ink: "#2E3984", word: "CHAUSIMA", sub: "BUILT BY HWL SYSTEMS" },
+    chausima: { bg: "#FDFCF9", dark: "#121527", ink: "#C7412C", word: "CHAUSIMA", sub: "MAIL" },
+    hwl:      { bg: "#FDFCF9", dark: "#111429", ink: "#3C4DBB", word: "HWL", sub: "HOMEWORK LAUNCHPAD" }
   };
   var JOBS = ["layout", "type", "colour", "logo", "search", "safety", "icons", "grid", "links", "words", "spacing", "motion", "buttons", "checks"];
 
@@ -22,7 +22,7 @@
     try { sessionStorage.setItem("bi.seen." + name, "1"); } catch (e) {}
 
     var darkMode = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches && name !== "site";
-    var BG = darkMode ? sc.dark : sc.bg, INK = darkMode ? "#e9ecf8" : sc.ink, LINE = darkMode ? "rgba(255,255,255,.22)" : "rgba(23,36,92,.22)";
+    var BG = darkMode ? sc.dark : sc.bg, INK = darkMode ? "#EAECF7" : sc.ink, LINE = darkMode ? "rgba(255,255,255,.22)" : "rgba(23,36,92,.22)";
     var wrap = document.createElement("div");
     wrap.setAttribute("aria-hidden", "true");
     wrap.style.cssText = "position:fixed;inset:0;z-index:2147483600;background:" + BG + ";transition:opacity .45s ease,transform .45s ease;cursor:pointer";

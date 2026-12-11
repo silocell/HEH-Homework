@@ -96,7 +96,7 @@
 
   function burst(x, y){
     if (calmer) return;
-    var colours = ["#ff4757","#ffb703","#3ddc97","#2f6bff","#c77dff","#ff8fa3"];
+    var colours = ["#E7715F","#E6951C","#52C7A4","#5A6AD4","#DBA1D5","#F0A99E"];
     for (var i = 0; i < 22; i++){
       var bit = el("span", "exp-bit");
       bit.style.left = x + "px"; bit.style.top = y + "px";
@@ -309,7 +309,7 @@
     var last = ticks.length ? ticks[ticks.length-1] : 0;
     var thirsty = !last || now - last > 3*86400000;
     var stage = Math.min(5, week);                   /* 0 seed ... 5 in flower */
-    var leaf = thirsty ? "#a0895a" : "#3fa34d", pot = "#c4693c";
+    var leaf = thirsty ? "#D08E2A" : "#40A285", pot = "#DE9322";
     var lean = thirsty && stage ? 18 : 0;
     var leaves = "";
     for (var i = 0; i < stage; i++){
@@ -319,12 +319,12 @@
     }
     var top = 100 - stage*13;
     var flower = stage >= 5 && !thirsty
-      ? '<circle cx="60" cy="' + (top-4) + '" r="7" fill="#ffb703"/><circle cx="60" cy="' + (top-4) + '" r="3" fill="#d9480f"/>' : "";
+      ? '<circle cx="60" cy="' + (top-4) + '" r="7" fill="#E6951C"/><circle cx="60" cy="' + (top-4) + '" r="3" fill="#D18717"/>' : "";
     art.innerHTML =
       '<svg viewBox="0 0 120 140" width="120" height="140" role="img" aria-label="A plant at stage ' + stage + ' of 5">' +
-      (stage ? '<path d="M60 112 Q' + (60 + lean) + ' ' + (top+20) + ' 60 ' + top + '" stroke="' + leaf + '" stroke-width="4" fill="none" stroke-linecap="round"/>' : '<ellipse cx="60" cy="110" rx="5" ry="3" fill="#7a5230"/>') +
+      (stage ? '<path d="M60 112 Q' + (60 + lean) + ' ' + (top+20) + ' 60 ' + top + '" stroke="' + leaf + '" stroke-width="4" fill="none" stroke-linecap="round"/>' : '<ellipse cx="60" cy="110" rx="5" ry="3" fill="#916119"/>') +
       leaves + flower +
-      '<path d="M38 112 h44 l-6 24 h-32 z" fill="' + pot + '"/><rect x="34" y="108" width="52" height="8" rx="2" fill="#a8552f"/></svg>';
+      '<path d="M38 112 h44 l-6 24 h-32 z" fill="' + pot + '"/><rect x="34" y="108" width="52" height="8" rx="2" fill="#BC7C1B"/></svg>';
     cap.textContent = !ticks.length ? "Tick off a to-do to plant the seed."
       : thirsty ? "It's drooping - nothing ticked off for three days. One to-do perks it up."
       : stage >= 5 ? "In flower! " + week + " ticked off this week."
@@ -392,9 +392,9 @@
       if (at < code.length) return;
       at = 0;
       var car = el("div", "exp-car"); car.setAttribute("aria-hidden", "true");
-      car.innerHTML = '<svg viewBox="0 0 64 34" width="96"><rect x="0" y="12" width="64" height="15" rx="5" fill="#ff5a5f"/>' +
-        '<rect x="15" y="2" width="30" height="13" rx="5" fill="#2b3a4a"/><circle cx="14" cy="28" r="6" fill="#23272e"/>' +
-        '<circle cx="50" cy="28" r="6" fill="#23272e"/></svg>';
+      car.innerHTML = '<svg viewBox="0 0 64 34" width="96"><rect x="0" y="12" width="64" height="15" rx="5" fill="#EA806F"/>' +
+        '<rect x="15" y="2" width="30" height="13" rx="5" fill="#252B50"/><circle cx="14" cy="28" r="6" fill="#241E33"/>' +
+        '<circle cx="50" cy="28" r="6" fill="#241E33"/></svg>';
       var msg = el("div", "exp-found", "You found the secret. Now go and do your homework.");
       document.body.appendChild(msg);
       if (!calmer) document.body.appendChild(car);
@@ -634,55 +634,55 @@
     ".x-gicon{font-size:1.6rem;width:42px;height:42px;display:grid;place-items:center;border-radius:10px;background:var(--rule);flex:none}" +
     ".x-gtile.soon{opacity:.6;cursor:default}.x-gtile.soon small{font-style:italic}" +
     ".exp-tag{position:absolute;top:12px;right:14px;font-size:.62rem;font-weight:700;letter-spacing:.08em;" +
-    "text-transform:uppercase;color:#7c3aed;background:rgba(124,58,237,.12);padding:3px 8px;border-radius:999px}" +
+    "text-transform:uppercase;color:#BE69B6;background:rgba(124,58,237,.12);padding:3px 8px;border-radius:999px}" +
     ".exp-clock{font-family:var(--font-mono,monospace);font-size:2.6rem;font-weight:600;letter-spacing:.02em;margin:4px 0 0}" +
     ".exp-mode{margin:0 0 10px;color:var(--ink-soft);font-size:.82rem}" +
     ".exp-row{display:flex;gap:8px}" +
     ".exp-ding{animation:expding .5s ease-in-out 3}" +
     "@keyframes expding{50%{box-shadow:0 0 0 4px rgba(124,58,237,.5)}}" +
-    ".exp-streak{margin-left:10px;font-size:.7rem;font-weight:700;color:#d9480f;background:rgba(255,122,26,.14);" +
+    ".exp-streak{margin-left:10px;font-size:.7rem;font-weight:700;color:#D18717;background:rgba(255,122,26,.14);" +
     "padding:2px 8px;border-radius:999px;letter-spacing:0;text-transform:none}" +
     ".exp-bit{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:9999;" +
     "animation:expbit .85s cubic-bezier(.2,.7,.4,1) forwards}" +
     "@keyframes expbit{to{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0}}" +
     ".exp-q{font-weight:600;margin:6px 0 10px}" +
     ".exp-opts{display:flex;gap:8px;flex-wrap:wrap}" +
-    ".exp-opt.exp-right{border-color:#2f9e44;color:#2f9e44;font-weight:700}" +
-    ".exp-opt.exp-wrong{border-color:#e03131;color:#e03131;text-decoration:line-through}" +
+    ".exp-opt.exp-right{border-color:#379679;color:#379679;font-weight:700}" +
+    ".exp-opt.exp-wrong{border-color:#D74F3A;color:#D74F3A;text-decoration:line-through}" +
     ".exp-note{font-size:.82rem;color:var(--ink-soft);margin:10px 0 0;min-height:1em}" +
     ".exp-spin{margin-left:10px;font-size:.72rem;padding:3px 10px;text-transform:none;letter-spacing:0}" +
-    "#todoList .exp-spinning{outline:2px dashed #7c3aed;outline-offset:2px}" +
-    "#todoList .exp-pick{outline:3px solid #7c3aed;outline-offset:2px;background:rgba(124,58,237,.08)}" +
-    ".exp-on{background:var(--accent);color:#fff;border-color:var(--accent)}" +
+    "#todoList .exp-spinning{outline:2px dashed #BE69B6;outline-offset:2px}" +
+    "#todoList .exp-pick{outline:3px solid #BE69B6;outline-offset:2px;background:rgba(124,58,237,.08)}" +
+    ".exp-on{background:var(--accent);color:#FDFCF9;border-color:var(--accent)}" +
     ".exp-vol{width:100%;margin-top:12px}" +
     ".exp-plant-art{display:flex;justify-content:center}" +
     ".exp-bats{position:fixed;left:0;right:0;top:30px;height:0;pointer-events:none;z-index:40}" +
-    ".exp-bat{position:absolute;color:#2b2140;opacity:.75;animation:expbat 6s ease-in-out infinite}" +
+    ".exp-bat{position:absolute;color:#3C253A;opacity:.75;animation:expbat 6s ease-in-out infinite}" +
     "@keyframes expbat{0%,100%{transform:translate(0,0)}25%{transform:translate(14px,8px)}50%{transform:translate(-6px,16px)}75%{transform:translate(-14px,4px)}}" +
     "@media (prefers-reduced-motion:reduce){.exp-bat{animation:none}}" +
     ".exp-fw{position:fixed;inset:0;pointer-events:none;z-index:9998}" +
     ".exp-car{position:fixed;bottom:20px;left:-120px;z-index:9999;pointer-events:none;animation:expdrive 3.4s ease-in forwards}" +
     "@keyframes expdrive{to{transform:translateX(calc(100vw + 240px))}}" +
-    ".exp-found{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:9999;background:#7c3aed;color:#fff;" +
+    ".exp-found{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:9999;background:#BE69B6;color:#FDFCF9;" +
     "padding:12px 20px;border-radius:12px;font-weight:700;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}" +
     ".exp-card{display:block;width:100%;min-height:110px;margin:6px 0 0;padding:18px;border-radius:12px;" +
-    "border:1px solid var(--rule);background:var(--card,#fff);color:var(--ink);font:inherit;font-size:1.1rem;" +
+    "border:1px solid var(--rule);background:var(--card,#FDFCF9);color:var(--ink);font:inherit;font-size:1.1rem;" +
     "font-weight:600;cursor:pointer;text-align:center}" +
     ".exp-card{white-space:pre-line}.lp-decks{margin:2px 0 0}.lp-deck[aria-pressed=true]{border-color:currentColor;font-weight:700}.lp-tag{margin:4px 0 0;font-size:.78rem;opacity:.8}" +
-    ".exp-card.exp-flipped{background:rgba(124,58,237,.08);border-color:#7c3aed}" +
+    ".exp-card.exp-flipped{background:rgba(124,58,237,.08);border-color:#BE69B6}" +
     ".exp-cardform{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin-top:12px}" +
     ".exp-cardform input{font:inherit;font-size:.85rem;padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);min-width:0}" +
     "@media (max-width:560px){.exp-cardform{grid-template-columns:1fr}}" +
     ".exp-doodle{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 18px;padding:12px 16px;border:0;cursor:pointer;" +
-    "border-radius:14px;font:inherit;color:#fff;text-align:left;" +
-    "background:linear-gradient(100deg,#f08c00,#e8590c 40%,#c2255c);box-shadow:0 8px 24px -12px rgba(232,89,12,.8)}" +
+    "border-radius:14px;font:inherit;color:#FDFCF9;text-align:left;" +
+    "background:linear-gradient(100deg,#D88B18,#DC8E18 40%,#BE3D29);box-shadow:0 8px 24px -12px rgba(232,89,12,.8)}" +
     ".exp-doodle-k{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;opacity:.85}" +
     ".exp-doodle b{font-size:1.15rem}" +
-    ".exp-doodle-go{margin-left:auto;background:#fff;color:#c2255c;border-radius:999px;padding:6px 16px;font-weight:800}" +
+    ".exp-doodle-go{margin-left:auto;background:#FDFCF9;color:#BE3D29;border-radius:999px;padding:6px 16px;font-weight:800}" +
     "body.exp-roll{animation:exproll 1.4s ease-in-out}" +
     "@keyframes exproll{to{transform:rotate(360deg)}}" +
     "body.exp-askew{transform:rotate(2deg);transform-origin:center top}" +
-    ".exp-lu-door{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;border:0;background:linear-gradient(120deg,#4f46e5,#06b6d4)}.exp-lu-door small{display:block;opacity:.9;font-weight:400}.exp-lu-door b{font-size:1.1rem}.exp-lu-rocket{font-size:2rem}.exp-lu-go{margin-left:auto;font-size:1.6rem}.exp-lu-door:hover{filter:brightness(1.07)}";
+    ".exp-lu-door{display:flex;align-items:center;gap:14px;text-decoration:none;color:#FDFCF9;border:0;background:linear-gradient(120deg,#5F6ECC,#5F6ECC)}.exp-lu-door small{display:block;opacity:.9;font-weight:400}.exp-lu-door b{font-size:1.1rem}.exp-lu-rocket{font-size:2rem}.exp-lu-go{margin-left:auto;font-size:1.6rem}.exp-lu-door:hover{filter:brightness(1.07)}";
   document.head.appendChild(css);
 
 

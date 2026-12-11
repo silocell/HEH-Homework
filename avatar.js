@@ -74,7 +74,7 @@
     if (f3) {
       /* 3D frames: "3d:orbit|ring|colour", "3d:atom|ring|colour", "3d:holo|ring|colour" */
       ring.classList.add("on"); ring.style.background = f3[1];
-      wrap.classList.add("hla-3d", "hla-k-" + f3[0]); wrap.style.setProperty("--oc", f3[2] || "#fde68a");
+      wrap.classList.add("hla-3d", "hla-k-" + f3[0]); wrap.style.setProperty("--oc", f3[2] || "#F3CD94");
       var rings = f3[0] === "atom" ? 3 : f3[0] === "orbit" ? 1 : 0;
       /* Each orbit is drawn twice: the whole ring behind the picture, and its
          near half again in front - so the ring really goes round it. */
@@ -90,10 +90,10 @@
       else ring.style.background = frame.v;
     }
     var disc = el("span", "hla-disc");
-    var base = bg && bg.v ? bg.v : "linear-gradient(135deg,#60a5fa,#2563eb)";
+    var base = bg && bg.v ? bg.v : "linear-gradient(135deg,#7E8BDC,#7E8BDC)";
     if (base.indexOf("3d:planet|") === 0) {
       /* A 3D planet: a map that rolls round behind a shaded ball. */
-      disc.style.background = "#020617";
+      disc.style.background = "#110E18";
       var pl = el("span", "hla-layer hla-planet"); pl.style.backgroundImage = base.split("|")[1]; disc.appendChild(pl);
       disc.appendChild(el("span", "hla-layer hla-shade"));
     } else disc.style.background = pat && pat.v ? pat.v + "," + base : base;
@@ -135,7 +135,7 @@
     var t = BY[typeof x === "string" ? x : (x && x.tag)];
     if (!t || !t.v) return null;
     var e = el("span", "hla-tag", t.v);
-    e.style.background = t.c || "#475569";
+    e.style.background = t.c || "#394277";
     e.title = t.name;
     return e;
   }
@@ -176,11 +176,11 @@
     "z-index:0;transform:perspective(calc(var(--s) * 4)) rotateZ(var(--tilt)) rotateX(72deg)}" +
     ".hla-orbit.front{z-index:2;clip-path:inset(50% -20% -20% -20%)}" +
     ".hla-orbit b{position:absolute;inset:0;animation:hlaorb 3.4s linear infinite}@keyframes hlaorb{to{transform:rotate(1turn)}}" +
-    ".hla-orbit i{position:absolute;left:50%;top:0;width:18%;height:18%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--oc) 50%,rgba(0,0,0,.6))}" +
+    ".hla-orbit i{position:absolute;left:50%;top:0;width:18%;height:18%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 35%,#FDFCF9,var(--oc) 50%,rgba(0,0,0,.6))}" +
     ".hla-k-holo{animation:hlaholo 5s ease-in-out infinite}.hla-k-holo .hla-ring{box-shadow:0 0 calc(var(--s) * .14) var(--oc)}" +
     "@keyframes hlaholo{0%,100%{transform:perspective(calc(var(--s) * 3)) rotateY(-24deg) rotateX(6deg)}50%{transform:perspective(calc(var(--s) * 3)) rotateY(24deg) rotateX(-6deg)}}" +
     "@media (prefers-reduced-motion:reduce){.hla-spin,.hla-planet,.hla-scan,.hla-orbit b,.hla-k-holo{animation:none}}" +
-    ".hla-disc{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;color:#fff}" +
+    ".hla-disc{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:50%;overflow:hidden;color:#FDFCF9}" +
     ".hla-init{font-weight:800;font-size:calc(var(--s) * .44);line-height:1;font-family:var(--font-display,system-ui);text-shadow:0 1px 2px rgba(0,0,0,.25)}" +
     ".hla-disc .hla-emo{width:62%;height:62%}" +
     ".hla-char{width:100%;height:100%;display:block}" +
@@ -191,8 +191,8 @@
     ".hla-emo-t{font-size:calc(var(--s) * .45);line-height:1}" +
     ".hla-nm.grad{background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}" +
     "#hlaDeco{position:fixed;inset:0;z-index:-1;pointer-events:none}" +
-    ".hla-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.68rem;font-weight:800;line-height:1.5;color:#fff;" +
-    "white-space:nowrap;vertical-align:middle;text-shadow:0 1px 1px rgba(0,0,0,.25);-webkit-text-fill-color:#fff;letter-spacing:.01em}";
+    ".hla-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.68rem;font-weight:800;line-height:1.5;color:#FDFCF9;" +
+    "white-space:nowrap;vertical-align:middle;text-shadow:0 1px 1px rgba(0,0,0,.25);-webkit-text-fill-color:#FDFCF9;letter-spacing:.01em}";
   document.head.appendChild(css);
 
   window.HEHAvatar = {
