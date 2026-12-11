@@ -21,7 +21,7 @@
       return F[cc] ? { flag: F[cc] } : { none: 1 };
     }
     if (E[base]) return { name: E[base] };
-    return base.charCodeAt(0) >= 0xD800 && base.charCodeAt(0) <= 0xDBFF ? { none: 1 } : null; /* unknown picture emoji go; plain symbols stay */
+    return null; /* no drawing for it yet: leave it (better than a gap) */
   }
   SKI.strip = function (t) { return String(t).replace(RE, function (m) { var l = lookup(m); return l ? "" : m; }).replace(/\s{2,}/g, " ").trim(); };
   var SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, NOSCRIPT: 1, CODE: 1, PRE: 1, SVG: 1, svg: 1 };
@@ -30,6 +30,8 @@
     var t = node.nodeValue; RE.lastIndex = 0;
     if (!t || !RE.test(t)) return;
     var p = node.parentNode; if (!p || SKIP[p.nodeName] || p.isContentEditable) return;
+    /* avatars, shop items and anything marked data-emoji-ok keep their pictures */
+    if (p.closest && p.closest('[data-emoji-ok],[class*="avatar"],[class*="hla"],[class*="shop-item"],[class*="item-art"]')) return;
     if (PLAIN[p.nodeName]) { node.nodeValue = SKI.strip(t); return; }
     var frag = document.createDocumentFragment(), last = 0; RE.lastIndex = 0; var m;
     while ((m = RE.exec(t))) {
