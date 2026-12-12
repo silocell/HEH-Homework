@@ -1,0 +1,121 @@
+/* Homework Launchpad home as a normal website (12 Dec 2026). Goes with lp-site.js. Loaded last, so it wins.
+   Flat white page, a real header bar, plain section headings, an icon grid for apps, thin dividers instead of
+   floating rounded cards, no glass, no shadows, no pill buttons everywhere. */
+html.lp-site, html.lp-site body { background: #fff !important; }
+html.lp-site { --s-ink: #111113; --s-text: #1d1d1f; --s-soft: #6e6e73; --s-line: #e5e5ea; --s-hover: #f5f5f7; --s-blue: #3554d1; }
+html.lp-site.dark, html.lp-site[data-theme="dark"] { --s-ink: #f5f5f7; --s-text: #e9e9ee; --s-soft: #a1a1a6; --s-line: #2c2c30; --s-hover: #1c1c1f; --s-blue: #8aa0ff; }
+html.lp-site.dark body, html.lp-site[data-theme="dark"] body { background: #0e0e10 !important; }
+
+/* glass and card looks off everywhere on the home page */
+html.lp-site #dash *, html.lp-site #dash *::before, html.lp-site #dash *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.lp-site #dash { max-width: 1200px !important; margin: 0 auto !important; padding: 0 28px 40px !important; background: none !important; }
+
+/* ---------- header bar ---------- */
+html.lp-site #dash .topbar {
+  position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 28px;
+  margin: 0 calc(50% - 50vw) !important; padding: 0 max(28px, calc(50vw - 572px)) !important; height: 60px;
+  background: color-mix(in srgb, var(--s-bg, #fff) 96%, transparent) !important; border: 0 !important; border-bottom: 1px solid var(--s-line) !important;
+  border-radius: 0 !important; box-shadow: none !important; width: auto !important; max-width: none !important;
+}
+html.lp-site.dark #dash .topbar, html.lp-site[data-theme="dark"] #dash .topbar { --s-bg: #0e0e10; }
+html.lp-site #dash .topbar .brand { font-size: 1.02rem !important; font-weight: 700 !important; letter-spacing: -.01em; white-space: nowrap; color: var(--s-ink) !important; }
+html.lp-site #dash .topbar .brand svg { width: 28px !important; height: 28px !important; }
+html.lp-site .site-nav { display: flex; gap: 4px; flex: 1; min-width: 0; }
+html.lp-site .site-nav a { color: var(--s-soft); text-decoration: none; font-weight: 500; font-size: .95rem; padding: 8px 12px; border-radius: 8px; }
+html.lp-site .site-nav a:hover { color: var(--s-ink); background: var(--s-hover); }
+html.lp-site .site-nav a:first-child { color: var(--s-ink); }
+html.lp-site #dash .topbar-actions { gap: 2px !important; }
+html.lp-site #dash .topbar-actions .ghost-btn, html.lp-site #dash .topbar .bar-menu {
+  background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 8px !important;
+  color: var(--s-soft) !important; font-weight: 500 !important; font-size: .9rem !important; padding: 8px 10px !important; min-height: 0 !important;
+}
+html.lp-site #dash .topbar-actions .ghost-btn:hover { background: var(--s-hover) !important; color: var(--s-ink) !important; }
+html.lp-site #dash .sync { background: none !important; border: 0 !important; color: var(--s-soft) !important; font-size: .82rem !important; }
+
+/* ---------- greeting ---------- */
+html.lp-site #dash .greeting { margin: 36px 0 26px !important; padding: 0 !important; text-align: left !important; }
+html.lp-site #dash .greeting h2 { font-size: clamp(1.7rem, 2.6vw, 2.1rem) !important; font-weight: 700 !important; letter-spacing: -.025em !important; margin: 0 0 4px !important; color: var(--s-ink) !important; line-height: 1.15 !important; }
+html.lp-site #dash .greeting .meta { color: var(--s-soft) !important; font-size: .98rem !important; }
+
+/* ---------- two columns ---------- */
+html.lp-site .site-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 0 48px; align-items: start; }
+html.lp-site .site-main, html.lp-site .site-side { min-width: 0; display: flex; flex-direction: column; gap: 0; }
+html.lp-site .site-side { position: sticky; top: 76px; border-left: 1px solid var(--s-line); padding-left: 32px; }
+
+/* every block is a plain section: no box, a heading, a divider between sections */
+html.lp-site .site-main > *, html.lp-site .site-side > * {
+  background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  padding: 26px 0 !important; margin: 0 !important; border-top: 1px solid var(--s-line) !important;
+}
+html.lp-site .site-main > :first-child:not([hidden]), html.lp-site .site-side > :first-child { border-top: 0 !important; padding-top: 4px !important; }
+html.lp-site .site-main > [hidden], html.lp-site .site-side > [hidden] { display: none !important; }
+html.lp-site .site-h { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 14px; }
+html.lp-site .site-h h2, html.lp-site .site-main .panel h3, html.lp-site .site-side .panel h3,
+html.lp-site .site-main .panel > :is(h2, .panel-title):first-child, html.lp-site .site-side .panel > :is(h2, .panel-title):first-child {
+  font-size: 1.08rem !important; font-weight: 650 !important; letter-spacing: -.01em !important; color: var(--s-ink) !important; margin: 0 0 12px !important;
+}
+html.lp-site #dash .panel { background: none !important; border: 0 !important; box-shadow: none !important; }
+
+/* notice: one quiet line */
+html.lp-site #newBar { display: flex; align-items: center; gap: 10px; padding: 12px 0 !important; font-size: .92rem; }
+html.lp-site #newBar:not([hidden]) + #lpDue { border-top: 1px solid var(--s-line) !important; }
+html.lp-site #newBar .nb-tag { background: none !important; color: var(--s-blue) !important; font-weight: 700 !important; padding: 0 !important; text-transform: none; }
+html.lp-site #newBar .nb-go { color: var(--s-blue) !important; font-weight: 600; }
+
+/* due soon: a plain list */
+html.lp-site #lpDue { font-size: .98rem; }
+html.lp-site #lpDue li { border-color: var(--s-line) !important; padding: 11px 0 !important; }
+
+/* ---------- apps: an icon grid ---------- */
+html.lp-site .site-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px 4px; margin: 0 -10px; }
+html.lp-site .site-tile { display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 14px 6px 12px; border-radius: 14px; text-decoration: none; color: var(--s-text); text-align: center; }
+html.lp-site .site-tile:hover { background: var(--s-hover); }
+html.lp-site .site-tile:focus-visible { outline: 2px solid var(--s-blue); outline-offset: 2px; }
+html.lp-site .site-ic { width: 56px; height: 56px; border-radius: 15px; display: grid; place-items: center; color: #fff; background: var(--s-blue); font-size: 1.55rem; }
+html.lp-site .site-ic svg { width: 26px !important; height: 26px !important; }
+html.lp-site .site-name { font-size: .88rem; font-weight: 550; line-height: 1.25; max-width: 120px; }
+
+/* ---------- find: search box like a normal site search ---------- */
+html.lp-site #searchForm { display: flex !important; gap: 8px; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+html.lp-site #searchForm input, html.lp-site .site-main input[type="text"], html.lp-site .site-side input[type="text"] {
+  border: 1px solid var(--s-line) !important; border-radius: 10px !important; background: var(--s-bg, #fff) !important; box-shadow: none !important; height: 44px; font-size: .98rem !important;
+}
+html.lp-site #searchForm input:focus, html.lp-site .site-main input:focus, html.lp-site .site-side input:focus { border-color: var(--s-blue) !important; outline: 0 !important; box-shadow: 0 0 0 3px color-mix(in srgb, var(--s-blue) 18%, transparent) !important; }
+html.lp-site #dash .btn, html.lp-site #searchForm .btn { border-radius: 10px !important; box-shadow: none !important; background: var(--s-ink) !important; color: var(--s-bg, #fff) !important; border: 0 !important; font-weight: 600 !important; }
+
+/* planner + calendar in the side column */
+html.lp-site .site-side .todo-week button, html.lp-site .site-side .lp-tabs, html.lp-site .site-side .lp-tabs button { border-radius: 8px !important; box-shadow: none !important; }
+html.lp-site .site-side .lp-cal button, html.lp-site .site-side .lp-cal span { border-radius: 6px !important; }
+
+/* footer */
+html.lp-site #siteFoot { background: none !important; border: 0 !important; border-top: 1px solid var(--s-line) !important; border-radius: 0 !important; box-shadow: none !important; margin-top: 40px !important; padding: 32px 0 0 !important; }
+html.lp-site #siteFoot .foot-dev { border-radius: 12px !important; }
+
+/* ---------- tablet and phone ---------- */
+@media (max-width: 960px) {
+  html.lp-site .site-grid { grid-template-columns: 1fr; }
+  html.lp-site .site-side { position: static; border-left: 0; padding-left: 0; border-top: 1px solid var(--s-line); }
+  html.lp-site .site-side > :first-child { padding-top: 26px !important; }
+}
+@media (max-width: 720px) {
+  html.lp-site #dash { padding: 0 18px 32px !important; }
+  html.lp-site .site-nav { display: none; }
+  html.lp-site #dash .topbar { padding: 0 18px !important; gap: 12px; }
+  html.lp-site .site-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 0; margin: 0 -6px; }
+  html.lp-site .site-ic { width: 52px; height: 52px; border-radius: 14px; }
+  html.lp-site .site-name { font-size: .8rem; }
+  html.lp-site #dash .greeting { margin: 24px 0 14px !important; }
+}
+@media (max-width: 380px) { html.lp-site .site-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- details ---------- */
+html.lp-site #dash #newBar { background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 0 14px !important; }
+html.lp-site #dash #lpDue .lp-ic { display: none !important; }
+html.lp-site #dash #lpDue .lp-due-h { gap: 10px !important; align-items: baseline !important; margin-bottom: 6px !important; }
+html.lp-site #dash #lpDue h3 { font-size: 1.08rem !important; font-weight: 650 !important; margin: 0 !important; color: var(--s-ink) !important; }
+html.lp-site #dash #lpDue .lp-miss { background: none !important; border: 0 !important; padding: 0 !important; color: #c4301f !important; font-weight: 600 !important; font-size: .88rem !important; }
+html.lp-site #dash #lpDue .lp-all { margin-left: auto !important; background: none !important; border: 0 !important; padding: 0 !important; color: var(--s-blue) !important; font-weight: 600 !important; font-size: .9rem !important; box-shadow: none !important; }
+html.lp-site #dash :is(button, a).btn:not(.ghost-btn), html.lp-site #dash form button[type="submit"], html.lp-site #dash #todoForm button {
+  background: var(--s-ink) !important; color: var(--s-bg, #fff) !important; border: 0 !important; border-radius: 10px !important; box-shadow: none !important; background-image: none !important;
+}
+html.lp-site.dark #dash, html.lp-site[data-theme="dark"] #dash { --s-bg: #0e0e10; }
