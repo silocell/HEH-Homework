@@ -1585,7 +1585,7 @@ html body #gate .gate-card{ background:transparent!important; border:0!important
 <link rel="stylesheet" href="lp-boost.css?v=3">
 <link rel="stylesheet" href="clean.css?v=1">
 <link rel="stylesheet" href="https://civilinitiatives.org/glass.css?b=20261212a">
-<link rel="stylesheet" href="lp-site.css?v=2">
+<link rel="stylesheet" href="lp-site.css?v=3">
 </head>
 <body>
 <div id="hwlClosed" role="main" aria-labelledby="hwlClosedTitle">
@@ -3411,6 +3411,16 @@ if(comingBackFromSignIn() || haveStoredSession()){
     if(u) u.textContent = "Getting your dashboard.";
   }
 }
+
+/* Never stay on "One moment..." for ever: after 20 seconds, show the sign-in screen and say why. */
+setTimeout(function(){
+  var si = document.getElementById("signingIn"), d = document.getElementById("dash");
+  if(!si || si.hidden || (d && !d.hidden)) return;
+  si.hidden = true;
+  var g = document.getElementById("gate"); if(g) g.hidden = false;
+  var ge = document.getElementById("gateError");
+  if(ge) ge.textContent = "That took too long. Check your internet and reload, or sign in again.";
+}, 20000);
 
 function doneSigningIn(){
   var si = document.getElementById("signingIn");
@@ -7081,7 +7091,12 @@ setTimeout(featureCards, 1500);
   var hint = recall(SESSION_HINT, null);
   if(hint && typeof hint === "string") emailBox.value = hint;
 
-  if(!sb){ emailBox.focus(); return; }
+  if(!sb){
+    doneSigningIn(); document.getElementById("gate").hidden = false;
+    var ge0 = document.getElementById("gateError");
+    if(ge0) ge0.textContent = "Part of the page didn't load. Check your internet, then reload the page.";
+    emailBox.focus(); return;
+  }
 
   /* Both at once. Asking the switch first and the session afterwards put
      two round trips end to end, which is what made coming back from
@@ -7226,7 +7241,7 @@ setTimeout(featureCards, 1500);
 })();
 </script>
 <script src="lp-boost.js?v=2"></script>
-<script src="lp-site.js?v=1" defer></script>
+<script src="lp-site.js?v=2" defer></script>
 <script src="https://chausima.com/apps.js?v=3" defer></script>
 <script>
 /* Sign-in card: is everything working right now? Reads the same public health check as

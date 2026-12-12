@@ -120,6 +120,26 @@ html.lp-site #dash :is(button, a).btn:not(.ghost-btn), html.lp-site #dash form b
 }
 html.lp-site.dark #dash, html.lp-site[data-theme="dark"] #dash { --s-bg: #0e0e10; }
 
-/* the Chausima apps waffle sits at the far right of the header, like Google's, not between the links and Synced */
-html.lp-site #dash .topbar-actions { display: flex; align-items: center; }
-html.lp-site #dash .topbar-actions > [data-chausima-apps] { order: 10; margin-left: 6px; padding-left: 8px; border-left: 1px solid var(--s-line); display: inline-flex; }
+/* ---------- header: one tidy row ----------
+   The links stay; the account buttons (Synced, Status, Light mode, Quick sign-in, your profile, Sign out...) go under one
+   Menu button on every screen, so nothing
+   overlaps or wraps above the bar. The apps waffle stays at the far right. */
+html.lp-site #dash .topbar { flex-wrap: nowrap !important; }
+html.lp-site #dash .topbar > * { flex-shrink: 0; }
+html.lp-site #dash .topbar .site-nav { flex: 1 1 auto; flex-shrink: 1; overflow: hidden; white-space: nowrap; }
+html.lp-site #dash .topbar-actions { flex-wrap: nowrap !important; white-space: nowrap; }
+html.lp-site #dash .topbar > [data-chausima-apps] { display: inline-flex; align-items: center; margin-left: 4px; padding-left: 10px; border-left: 1px solid var(--s-line); }
+html.lp-site #dash .topbar .bar-menu { display: none; }
+@media all {
+  html.lp-site #dash .topbar { position: sticky; }
+  html.lp-site #dash .topbar .bar-menu { display: inline-flex !important; align-items: center; color: var(--s-ink) !important; }
+  html.lp-site #dash .topbar-actions {
+    display: none !important; position: absolute !important; right: max(18px, calc(50vw - 572px)); top: calc(100% + 6px); z-index: 60;
+    flex-direction: column; align-items: stretch !important; gap: 2px !important; min-width: 240px; padding: 8px !important;
+    background: var(--s-bg, #fff) !important; border: 1px solid var(--s-line) !important; border-radius: 12px !important;
+    box-shadow: 0 16px 36px -14px rgba(0,0,0,.4) !important;
+  }
+  html.lp-site #dash .topbar.open .topbar-actions { display: flex !important; }
+  html.lp-site #dash .topbar-actions > *:not([hidden]) { width: 100%; justify-content: flex-start; text-align: left; min-height: 40px; display: flex; align-items: center; }
+  html.lp-site #dash .topbar-actions .ghost-btn { font-size: .95rem !important; color: var(--s-ink) !important; }
+}

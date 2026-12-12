@@ -33,13 +33,16 @@
       var brand = bar.querySelector(".brand");
       brand.after(nav);
     }
+    /* the apps waffle: out of the account buttons, at the far right of the bar (so it isn't inside the Menu) */
+    var waffle = bar && bar.querySelector("#barActions > [data-chausima-apps]");
+    if (waffle) bar.append(waffle);
 
     /* two columns */
     var grid = el("div", "site-grid"), main = el("div", "site-main"), side = el("aside", "site-side");
     main.id = "siteMain"; side.setAttribute("aria-label", "Planner");
     grid.append(main, side);
     var greet = dash.querySelector(".greeting");
-    greet.after(grid);
+    if (greet) greet.after(grid); else dash.prepend(grid);
 
     /* apps */
     var apps = el("section", "site-apps");
