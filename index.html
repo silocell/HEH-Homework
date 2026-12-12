@@ -1584,8 +1584,8 @@ html body #gate .gate-card{ background:transparent!important; border:0!important
 <link rel="stylesheet" href="redesign.css?v=2">
 <link rel="stylesheet" href="lp-boost.css?v=3">
 <link rel="stylesheet" href="clean.css?v=1">
-<link rel="stylesheet" href="https://civilinitiatives.org/glass.css?b=20261211c">
-<link rel="stylesheet" href="lp-site.css?v=1">
+<link rel="stylesheet" href="https://civilinitiatives.org/glass.css?b=20261212a">
+<link rel="stylesheet" href="lp-site.css?v=2">
 </head>
 <body>
 <div id="hwlClosed" role="main" aria-labelledby="hwlClosedTitle">
@@ -1990,7 +1990,7 @@ html body #gate .gate-card{ background:transparent!important; border:0!important
           <button type="button" class="mode-btn" data-mode="system">Match my device</button>
         </div>
         <div class="modes" id="looks" role="group" aria-label="Look">
-          <button type="button" class="mode-btn" data-look="glass">Glass</button>
+          <button type="button" class="mode-btn" data-look="glass">Clean</button>
           <button type="button" class="mode-btn" data-look="notebook">Notebook</button>
         </div>
         <div class="modes" id="fonts">
@@ -7135,7 +7135,7 @@ setTimeout(featureCards, 1500);
 (function(){
   var box = document.getElementById("perfModes"), note = document.getElementById("perfNote");
   if(!box || !window.HEHPerf){ if(box) box.hidden = true; return; }
-  var WHAT = { full:"Full: all the glass and animations.", smooth:"Smooth: lighter glass and a still background.", lite:"Lite: no blur or animations, and parts further down load as you reach them." };
+  var WHAT = { full:"Full: all the animations.", smooth:"Smooth: fewer animations and a still background.", lite:"Lite: no blur or animations, and parts further down load as you reach them." };
   function show(){
     var c = HEHPerf.choice(), l = HEHPerf.level();
     box.querySelectorAll("[data-perf]").forEach(function(b){

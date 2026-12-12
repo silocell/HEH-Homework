@@ -2,9 +2,9 @@
    PAPER - shared by every Launchpad site and app (December 2026)
 
    This file used to be "liquid glass" (frosted cards over coloured
-   light). The Launchpad now speaks Chausima's language instead:
-   warm paper with a fine grain, solid cards with a hairline edge and a
-   soft warm shadow, deep-ink top bars, pill buttons without shine.
+   light), then "paper". Since 12 Dec 2026 it is plain and flat, like a
+   normal website: solid cards with a hairline edge and no shadow,
+   smaller corners, normal buttons (not pills), no lift on hover.
    Each site keeps its own --card / --bar colours.
 
    Link it LAST in <head>, after the page's own <style>, so it wins:
@@ -14,19 +14,19 @@
 
 :root{
   --lg-edge:rgba(0,0,0,.10);
-  --lg-shade:0 1px 0 rgba(0,0,0,.04), 0 10px 28px -14px rgba(0,0,0,.24);
+  --lg-shade:none;
   --lg-grain:none;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     --lg-edge:rgba(255,255,255,.08);
-    --lg-shade:0 1px 0 rgba(0,0,0,.2), 0 14px 30px -14px rgba(0,0,0,.6);
+    --lg-shade:none;
     --lg-grain:none;
   }
 }
 :root[data-theme="dark"]{
   --lg-edge:rgba(255,255,255,.08);
-  --lg-shade:0 1px 0 rgba(0,0,0,.2), 0 14px 30px -14px rgba(0,0,0,.6);
+  --lg-shade:none;
   --lg-grain:none;
 }
 
@@ -41,26 +41,27 @@ body::before{ content:none !important; display:none !important }
   border:1px solid var(--lg-edge) !important;
   box-shadow:var(--lg-shade) !important;
 }
-.card, .panel, .gate-card, .modal, .sheet, .dialog, dialog{ border-radius:22px !important }
-.tile, .stat{ border-radius:18px !important }
-.tile{ transition:transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s }
-@media (hover:hover){ .tile:hover{ transform:translateY(-2px) } }
+.card, .panel, .gate-card, .modal, .sheet, .dialog, dialog{ border-radius:14px !important }
+.tile, .stat{ border-radius:12px !important }
+.tile{ transition:background-color .15s, border-color .15s }
+@media (hover:hover){ .tile:hover{ border-color:rgba(0,0,0,.22) !important } }
+/* pop-ups still need to stand off the page */
+.modal, .sheet, .menu, .popover, .dialog, dialog{ box-shadow:0 12px 40px -12px rgba(0,0,0,.28) !important }
 
 /* ---- the top bar: deep ink ---- */
 .top{
   background:var(--bar, #111113) !important;
   -webkit-backdrop-filter:none; backdrop-filter:none;
   border-bottom:0;
-  box-shadow:0 8px 24px -16px rgba(0,0,0,.5);
+  box-shadow:none;
 }
 
-/* ---- buttons: pills, no shine ---- */
+/* ---- buttons: normal rounded rectangles, no shine ---- */
 .btn, .abtn{
-  border-radius:999px !important;
+  border-radius:10px !important;
   box-shadow:none;
-  transition:transform .15s cubic-bezier(.2,.8,.2,1), filter .15s;
+  transition:filter .15s;
 }
-.btn:active, .abtn:active{ transform:translateY(1px) }
 @media (hover:hover){ .btn:hover, .abtn:hover{ filter:brightness(.95) } }
 .abtn.quiet, .abtn.ghost, .btn.ghost, .btn.quiet{
   background:var(--card, #FFFFFF) !important;
@@ -70,7 +71,7 @@ body::before{ content:none !important; display:none !important }
 
 /* ---- inputs ---- */
 input[type=text], input[type=search], input[type=email], input[type=number], input:not([type]), textarea, select{
-  border-radius:14px;
+  border-radius:10px;
 }
 
 /* ---- play areas stay solid and sharp ---- */

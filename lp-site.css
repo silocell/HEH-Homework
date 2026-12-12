@@ -119,3 +119,7 @@ html.lp-site #dash :is(button, a).btn:not(.ghost-btn), html.lp-site #dash form b
   background: var(--s-ink) !important; color: var(--s-bg, #fff) !important; border: 0 !important; border-radius: 10px !important; box-shadow: none !important; background-image: none !important;
 }
 html.lp-site.dark #dash, html.lp-site[data-theme="dark"] #dash { --s-bg: #0e0e10; }
+
+/* the Chausima apps waffle sits at the far right of the header, like Google's, not between the links and Synced */
+html.lp-site #dash .topbar-actions { display: flex; align-items: center; }
+html.lp-site #dash .topbar-actions > [data-chausima-apps] { order: 10; margin-left: 6px; padding-left: 8px; border-left: 1px solid var(--s-line); display: inline-flex; }
