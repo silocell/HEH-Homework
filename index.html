@@ -7248,7 +7248,7 @@ setTimeout(featureCards, 1500);
       .then(function(r){ clearTimeout(t); if(!r.ok) throw 0; return r.json(); })
       .then(function(h){
         var bad = (h.services || []).filter(function(x){ return x.state !== "up"; }).map(function(x){ return x.name; });
-        if(h.lock) show("down", "Lockdown is on - signing in may not work.");
+        if(h.lock) show("down", "Critical security error: systems are shut down.");
         else if(h.restarting) show("warn", "The server is restarting - back in a few minutes.");
         else if(h.phase === "sleep" || h.phase === "deep") show("sleep", "The server is asleep for the night - back at 06:00 UTC.");
         else if(bad.length) show("warn", "Some things aren't working: " + bad.slice(0, 2).join(", ") + (bad.length > 2 ? " and more" : "") + ".");

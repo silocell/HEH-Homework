@@ -348,7 +348,7 @@
       if (st && st.restarting) return restartScreen(st);
       if (restartOver()) return;
       if (st && st.lock) {   // master switch: the server has been shut down, so nobody gets in (unsaved work isn't kept)
-        showClosed("Couldn't connect to the server. " + (st.msg || "Lockdown is on, so the Launchpad is switched off for now. Please check back later."), "Lockdown is on", "lock");
+        showClosed("Critical security error. " + (st.msg || "All systems have been shut down as a precaution. Please check back later."), "Critical security error", "lock");
         wasLocked = true;
         if (!restartPoll) restartPoll = setInterval(function () { if (!document.hidden) checkLock(); }, 20000);
         return;
