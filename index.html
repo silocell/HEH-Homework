@@ -2099,15 +2099,13 @@ html body #gate .gate-card{ background:transparent!important; border:0!important
 <script src="auth-store.js?b=20261026a"></script>
 <script>if("serviceWorker" in navigator && !/LaunchpadApp\//.test(navigator.userAgent)) addEventListener("load", function(){ navigator.serviceWorker.register("/sw.js").catch(function(){}); });</script>
 <script src="polish.js?b=20261102091427"></script>
-<script src="brand-intro.js?b=20261118build"></script>
+<script src="brand-intro.js?b=20261213"></script>
 <script>
-/* The HWL intro: plays once per visit, only when the sign-in screen is what's showing. */
+/* The HWL intro: only for people who aren't signed in (no Launchpad session saved on this device), once per visit. */
 (function(){
-  var gate=document.getElementById("gate"), dash=document.getElementById("dash");
-  function showing(){ return gate && !gate.hidden && gate.offsetParent !== null && (!dash || dash.hidden); }
-  function maybe(){ if(showing() && window.BrandIntro) BrandIntro.play("hwl"); }
-  setTimeout(maybe, 1200);
-  if(gate && window.MutationObserver) new MutationObserver(function(){ setTimeout(maybe, 50); }).observe(gate, {attributes:true, attributeFilter:["hidden"]});
+  var signedIn=false;
+  try{ for(var k=0;k<localStorage.length;k++){ if(/^sb-.*-auth-token$/.test(localStorage.key(k)||"")){ signedIn=true; break; } } }catch(e){}
+  if(!signedIn && window.BrandIntro) BrandIntro.play("hwl");
 })();
 </script>
 <script src="level-practice.js?b=20261024a"></script>
