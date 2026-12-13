@@ -2099,15 +2099,8 @@ html body #gate .gate-card{ background:transparent!important; border:0!important
 <script src="auth-store.js?b=20261026a"></script>
 <script>if("serviceWorker" in navigator && !/LaunchpadApp\//.test(navigator.userAgent)) addEventListener("load", function(){ navigator.serviceWorker.register("/sw.js").catch(function(){}); });</script>
 <script src="polish.js?b=20261102091427"></script>
-<script src="brand-intro.js?b=20261213"></script>
-<script>
-/* The HWL intro: only for people who aren't signed in (no Launchpad session saved on this device), once per visit. */
-(function(){
-  var signedIn=false;
-  try{ for(var k=0;k<localStorage.length;k++){ if(/^sb-.*-auth-token$/.test(localStorage.key(k)||"")){ signedIn=true; break; } } }catch(e){}
-  if(!signedIn && window.BrandIntro) BrandIntro.play("hwl");
-})();
-</script>
+<script src="brand-intro.js?b=20261213b"></script>
+<script>window.BrandIntro&&BrandIntro.play("hwl")</script>
 <script src="level-practice.js?b=20261024a"></script>
 <script src="extras.js?b=20261115a"></script>
 <script src="avatar.js?b=20261115a"></script>
